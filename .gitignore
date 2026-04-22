@@ -1,0 +1,20 @@
+# Environment and credentials
+.env
+
+# Python virtual environments
+.venv/
+.venv-*/
+
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+
+# Generated reports
+*.check_report.json
+
+# Temporary rendered images
+*_rendered*.png
+
+# OS files
+Thumbs.db
+.DS_Store

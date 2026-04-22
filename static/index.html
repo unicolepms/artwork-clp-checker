@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Artwork CLP Checker</title>
+<style>
+  :root {
+    --pass: #16a34a; --fail: #dc2626; --bg: #f8fafc;
+    --card: #fff; --border: #e2e8f0; --text: #1e293b;
+    --muted: #64748b; --accent: #3b82f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+    padding: 2rem; max-width: 1100px; margin: auto;
+  }
+  h1 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+  h2 { font-size: 1.15rem; margin-bottom: .5rem; }
+  h3 { font-size: .95rem; color: var(--muted); margin-bottom: .25rem; }
+
+  /* Upload area */
+  .upload-zone {
+    border: 2px dashed var(--border); border-radius: 12px;
+    padding: 3rem; text-align: center; cursor: pointer;
+    transition: border-color .2s, background .2s;
+    margin-bottom: 1.5rem; position: relative;
+  }
+  .upload-zone:hover, .upload-zone.drag { border-color: var(--accent); background: #eff6ff; }
+  .upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .upload-zone p { color: var(--muted); }
+  .upload-zone .icon { font-size: 2rem; margin-bottom: .5rem; }
+
+  /* Spinner */
+  .spinner { display: none; text-align: center; padding: 3rem; }
+  .spinner.show { display: block; }
+  .spinner::after {
+    content: ''; display: inline-block; width: 36px; height: 36px;
+    border: 3px solid var(--border); border-top-color: var(--accent);
+    border-radius: 50%; animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Cards */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / .04);
+  }
+
+  /* Status badges */
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    font-size: .8rem; font-weight: 600; text-transform: uppercase;
+  }
+  .badge.pass { background: #dcfce7; color: var(--pass); }
+  .badge.fail { background: #fee2e2; color: var(--fail); }
+
+  /* Summary bar */
+  .summary { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .summary-item {
+    flex: 1 1 220px; padding: .75rem 1rem; border-radius: 8px;
+    border-left: 4px solid var(--border); background: var(--card);
+  }
+  .summary-item.pass { border-left-color: var(--pass); }
+  .summary-item.fail { border-left-color: var(--fail); }
+  .summary-item .label { font-size: .8rem; color: var(--muted); }
+  .summary-item .value { font-size: 1.05rem; font-weight: 600; }
+
+  /* Dimensions */
+  .dims { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .dim-tag {
+    background: #f1f5f9; border-radius: 6px; padding: .35rem .75rem;
+    font-size: .9rem;
+  }
+  .dim-tag .dir { color: var(--muted); font-size: .75rem; text-transform: uppercase; }
+
+  /* Violations table */
+  .vtable { width: 100%; border-collapse: collapse; font-size: .85rem; margin-top: .5rem; }
+  .vtable th { text-align: left; padding: .45rem .5rem; border-bottom: 2px solid var(--border); color: var(--muted); font-weight: 600; }
+  .vtable td { padding: .4rem .5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .vtable tr:last-child td { border-bottom: none; }
+  .vtable .mono { font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: .8rem; }
+
+  .swatch {
+    display: inline-block; width: 14px; height: 14px; border-radius: 3px;
+    border: 1px solid #ccc; vertical-align: middle; margin-right: 4px;
+  }
+
+  /* Expandable */
+  details summary {
+    cursor: pointer; font-weight: 600; font-size: .85rem;
+    color: var(--accent); padding: .25rem 0;
+  }
+  details summary:hover { text-decoration: underline; }
+
+  .error-msg { color: var(--fail); padding: 1rem; text-align: center; }
+  .hidden { display: none; }
+
+  .font-bar-container {
+    display: flex; height: 10px; border-radius: 5px; overflow: hidden;
+    margin: .5rem 0; background: var(--border);
+  }
+  .font-bar-segment { height: 100%; }
+</style>
+</head>
+<body>
+
+<h1>&#128269; Artwork CLP Checker</h1>
+
+<div class="upload-zone" id="dropZone">
+  <div class="icon">&#128194;</div>
+  <p><strong>Drop a PDF or image</strong> here, or click to choose a file</p>
+  <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.tiff,.bmp" />
+</div>
+
+<div class="spinner" id="spinner">
+  <p style="margin-top:.75rem;color:var(--muted)">Analysing artwork&hellip; this may take a minute.</p>
+</div>
+
+<div id="results" class="hidden"></div>
+
+<script>
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const spinner  = document.getElementById('spinner');
+const results  = document.getElementById('results');
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault(); dropZone.classList.remove('drag');
+  if (e.dataTransfer.files.length) upload(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', () => { if (fileInput.files.length) upload(fileInput.files[0]); });
+
+async function upload(file) {
+  results.classList.add('hidden');
+  results.innerHTML = '';
+  spinner.classList.add('show');
+
+  const fd = new FormData();
+  fd.append('file', file);
+
+  try {
+    const resp = await fetch('/analyse', { method: 'POST', body: fd });
+    const data = await resp.json();
+    spinner.classList.remove('show');
+    if (data.error) { results.innerHTML = `<p class="error-msg">${esc(data.error)}</p>`; }
+    else { render(data); }
+    results.classList.remove('hidden');
+  } catch (err) {
+    spinner.classList.remove('show');
+    results.innerHTML = `<p class="error-msg">Request failed: ${esc(err.message)}</p>`;
+    results.classList.remove('hidden');
+  }
+}
+
+function esc(s) {
+  const d = document.createElement('div'); d.textContent = s; return d.innerHTML;
+}
+
+function colorSwatch(hex) {
+  if (!hex || hex === 'unknown') return '';
+  const c = hex.startsWith('#') ? hex : null;
+  if (!c) return `<span class="swatch" style="background:#fff" title="${esc(hex)}"></span>${esc(hex)}`;
+  return `<span class="swatch" style="background:${esc(c)}"></span>${esc(hex)}`;
+}
+
+function bboxStr(b) {
+  if (!b) return '';
+  return `(${b.x_min.toFixed(1)}, ${b.y_min.toFixed(1)}) – (${b.x_max.toFixed(1)}, ${b.y_max.toFixed(1)})`;
+}
+
+function render(r) {
+  let html = '';
+
+  // ── File + overall ──
+  const overall = r.all_passed;
+  html += `<div class="card">
+    <h2>${esc(r.file)} <span class="badge ${overall?'pass':'fail'}">${overall?'ALL PASSED':'CHECKS FAILED'}</span></h2>
+  </div>`;
+
+  // ── Dimensions ──
+  const dims = r.dimensions?.detected || [];
+  if (dims.length) {
+    html += `<div class="card"><h3>Artwork Dimensions</h3><div class="dims">`;
+    for (const d of dims) {
+      html += `<div class="dim-tag"><span class="dir">${esc(d.direction)}</span> ${d.value_mm} mm</div>`;
+    }
+    html += `</div></div>`;
+  }
+
+  // ── Summary bar ──
+  const checks = r.checks;
+  const labels = {
+    black_on_white: 'Black on White',
+    line_spacing_120pct: 'Line Spacing ≥ 120%',
+    single_font_family: 'Single Font Family',
+    no_serif_fonts: 'No Serif Fonts',
+  };
+  html += `<div class="summary">`;
+  for (const [key, label] of Object.entries(labels)) {
+    const c = checks[key];
+    const ok = c.passed;
+    let detail = '';
+    if (key === 'single_font_family' && c.top_font) {
+      detail = `${esc(c.top_font)} ${c.top_font_pct}% (threshold: ${c.threshold_pct}%)`;
+    } else if (key === 'no_serif_fonts' && c.serif_total_pct != null) {
+      detail = `serif ${c.serif_total_pct}% (threshold: &lt;${c.threshold_pct}%)`;
+    } else {
+      const count = c.violation_count ?? (ok ? 0 : '\u2013');
+      detail = !ok && typeof count === 'number' ? `${count} violation${count!==1?'s':''}` : '';
+    }
+    html += `<div class="summary-item ${ok?'pass':'fail'}">
+      <div class="label">${label}</div>
+      <div class="value"><span class="badge ${ok?'pass':'fail'}">${ok?'PASS':'FAIL'}</span>
+        ${detail ? ` &nbsp;${detail}` : ''}
+      </div>
+    </div>`;
+  }
+  html += `</div>`;
+
+  // ── Check 1: Colors ──
+  html += checkCard('Check 1: Black on White', checks.black_on_white, () => {
+    const v = checks.black_on_white.violations;
+    if (!v.length) return '<p>No violations.</p>';
+    return `<details><summary>Show ${v.length} violation${v.length>1?'s':''}</summary>` +
+      `<table class="vtable"><tr><th>#</th><th>Type</th><th>Expected</th><th>Actual</th><th>Text</th><th>Position</th></tr>` +
+      v.map((vi, i) =>
+        `<tr><td>${i+1}</td><td>${esc(vi.type)}</td><td>${esc(vi.expected)}</td>
+         <td>${colorSwatch(vi.actual)}</td><td>${esc(vi.text)}</td>
+         <td class="mono">${bboxStr(vi.bbox)}</td></tr>`
+      ).join('') + `</table></details>`;
+  });
+
+  // ── Check 2: Spacing ──
+  html += checkCard('Check 2: Line Spacing ≥ 120%', checks.line_spacing_120pct, () => {
+    const v = checks.line_spacing_120pct.violations;
+    if (!v.length) return '<p>No violations.</p>';
+    return `<details open><summary>Show ${v.length} violation${v.length>1?'s':''}</summary>` +
+      `<table class="vtable"><tr><th>#</th><th>Top-Top Ratio</th><th>Gap</th><th>Baseline Ratio</th><th>Baseline Gap</th><th>Font Size</th><th>Line Above</th><th>Line Below</th></tr>` +
+      v.map((vi, i) =>
+        `<tr><td>${i+1}</td><td>${vi.spacing_ratio}</td>
+         <td>${vi.gap_mm != null ? vi.gap_mm+'mm' : vi.gap_raw}</td>
+         <td>${vi.baseline_ratio != null ? vi.baseline_ratio : '–'}</td>
+         <td>${vi.baseline_gap_mm != null ? vi.baseline_gap_mm+'mm' : (vi.baseline_gap_raw != null ? vi.baseline_gap_raw : '–')}</td>
+         <td>${vi.avg_line_height_mm != null ? vi.avg_line_height_mm+'mm ('+vi.avg_line_height_pt+'pt)' : vi.avg_line_height_raw}</td>
+         <td>${esc(vi.line_above)}</td><td>${esc(vi.line_below)}</td></tr>`
+      ).join('') + `</table></details>`;
+  });
+
+  // ── Check 3: Font family ──
+  html += checkCard('Check 3: Single Font Family', checks.single_font_family, () => {
+    const bd = checks.single_font_family.font_breakdown || [];
+    if (!bd.length) return '<p>No font data.</p>';
+
+    // Top font highlight
+    const topCat = bd[0];
+    const topFd = (topCat.font_details || [])[0];
+    const topFont = topFd ? topFd.font : topCat.top_primary_font;
+    const topPct = topFd ? topFd.weighted_pct : topCat.weighted_pct;
+    let highlight = `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:.75rem 1rem;margin-bottom:.75rem;display:flex;align-items:center;gap:.75rem">
+      <span style="font-size:1.5rem">🔤</span>
+      <div><div style="font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em">Top Font (threshold: ${checks.single_font_family.threshold_pct || 75}%)</div>
+      <div style="font-size:1.1rem;font-weight:700">${esc(topFont)} <span style="color:${topPct >= (checks.single_font_family.threshold_pct || 75) ? 'var(--pass)' : 'var(--fail)'};font-weight:600">${topPct}%</span></div></div>
+    </div>`;
+
+    // Collect all individual fonts across categories for the bar
+    const allFonts = [];
+    const fontColors = ['#3b82f6','#60a5fa','#93c5fd','#ef4444','#f87171','#f59e0b','#fbbf24','#10b981','#34d399','#8b5cf6','#a78bfa','#ec4899'];
+    let ci = 0;
+    for (const b of bd) {
+      for (const fd of (b.font_details || [])) {
+        allFonts.push({ font: fd.font, pct: fd.weighted_pct, category: b.category, color: fontColors[ci % fontColors.length] });
+        ci++;
+      }
+    }
+
+    // Per-font bar
+    let bar = '<div class="font-bar-container" style="height:14px">';
+    for (const f of allFonts) {
+      if (f.pct > 0) bar += `<div class="font-bar-segment" style="width:${f.pct}%;background:${f.color}" title="${esc(f.font)} ${f.pct}%"></div>`;
+    }
+    bar += '</div>';
+
+    // Per-font table
+    let tbl = `<table class="vtable"><tr><th>Font</th><th>Category</th><th>Share</th><th>Examples</th></tr>`;
+    for (const b of bd) {
+      const details = b.font_details || [{ font: b.top_primary_font, weighted_pct: b.weighted_pct }];
+      for (const fd of details) {
+        const color = allFonts.find(f => f.font === fd.font)?.color || '#ccc';
+        const isTop = fd.font === topFont;
+        // Find examples matching this specific font
+        const fontExs = (b.examples || [])
+          .filter(e => typeof e === 'object' && e.font === fd.font)
+          .slice(0, 3)
+          .map(e => esc(e.text))
+          .join(', ');
+        tbl += `<tr${isTop ? ' style="background:#f0f9ff"' : ''}>
+          <td><span class="swatch" style="background:${color}"></span><strong>${esc(fd.font)}</strong>${isTop ? ' ★' : ''}</td>
+          <td>${esc(b.category)}</td>
+          <td>${fd.weighted_pct}%</td>
+          <td>${fontExs || '–'}</td></tr>`;
+      }
+    }
+    tbl += '</table>';
+
+    const fonts = checks.single_font_family.fonts_found || [];
+    return `${highlight}<p>Fonts found: <strong>${fonts.map(esc).join(', ')}</strong></p>${bar}${tbl}`;
+  });
+
+  // ── Check 4: Serifs ──
+  html += checkCard('Check 4: No Serif Fonts', checks.no_serif_fonts, () => {
+    const c4 = checks.no_serif_fonts;
+    const v = c4.violations || [];
+    const serifPct = c4.serif_total_pct ?? 0;
+    const thresh = c4.threshold_pct ?? 1;
+    let out = `<p>Serif share: <strong>${serifPct}%</strong> (threshold: &lt;${thresh}%)</p>`;
+    if (!v.length) { out += '<p>No serif fonts detected.</p>'; return out; }
+    for (const sv of v) {
+      out += `<p>Serif: <strong>${esc(sv.top_primary_font)}</strong> (${sv.weighted_pct}%, ${sv.raw_chars} chars)</p>`;
+      const exs = sv.examples || [];
+      if (exs.length) {
+        out += `<table class="vtable"><tr><th>#</th><th>Span Text</th><th>Font</th><th>Confidence</th><th>Chars</th><th>Containing Line</th><th>Position</th></tr>`;
+        exs.forEach((e, i) => {
+          const t = typeof e === 'string' ? e : e.text;
+          const f = typeof e === 'object' ? (e.font || '') : '';
+          const conf = typeof e === 'object' && e.confidence != null ? (e.confidence * 100).toFixed(0) + '%' : '';
+          const ch = typeof e === 'object' && e.chars != null ? e.chars : '';
+          const ln = typeof e === 'object' && e.line ? e.line : '';
+          const pos = typeof e === 'object' ? bboxStr(e.bbox) : '';
+          out += `<tr><td>${i+1}</td><td><strong>${esc(t)}</strong></td><td>${esc(f)}</td><td>${conf}</td><td>${ch}</td><td style="max-width:350px;word-break:break-word">${esc(ln)}</td><td class="mono">${pos}</td></tr>`;
+        });
+        out += '</table>';
+      }
+    }
+    return out;
+  });
+
+  results.innerHTML = html;
+}
+
+function checkCard(title, checkData, contentFn) {
+  const ok = checkData.passed;
+  return `<div class="card">
+    <h2>${title} <span class="badge ${ok?'pass':'fail'}">${ok?'PASS':'FAIL'}</span></h2>
+    ${contentFn()}
+  </div>`;
+}
+</script>
+</body>
+</html>
