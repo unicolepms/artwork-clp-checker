@@ -1,2 +1,4 @@
 azure-ai-documentintelligence>=1.0.0
 azure-core>=1.30.0
+azure-identity>=1.17.0
+requests>=2.31.0

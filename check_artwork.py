@@ -14,6 +14,7 @@ import os
 import sys
 import json
 import re
+import math
 import tempfile
 from pathlib import Path
 
@@ -22,7 +23,8 @@ from PIL import Image
 from dotenv import load_dotenv
 from azure.ai.documentintelligence import DocumentIntelligenceClient
 from azure.ai.documentintelligence.models import AnalyzeDocumentRequest, DocumentAnalysisFeature
-from azure.core.credentials import AzureKeyCredential
+
+from azure_auth import get_di_credential
 
 
 # ---------------------------------------------------------------------------
@@ -41,6 +43,281 @@ def _longest_dark_run(arr, threshold: int = 150) -> int:
         else:
             current = 0
     return best
+
+
+def _longest_dark_run_pos(arr: np.ndarray, threshold: int = 150) -> tuple[int, int, int]:
+    """Return (length, start_idx, end_idx) of the longest contiguous dark run."""
+    mask = arr < threshold
+    if not mask.any():
+        return 0, 0, 0
+    padded = np.concatenate(([False], mask, [False]))
+    diff = np.diff(padded.astype(np.int8))
+    starts = np.where(diff == 1)[0]
+    ends = np.where(diff == -1)[0]
+    lengths = ends - starts
+    idx = int(np.argmax(lengths))
+    return int(lengths[idx]), int(starts[idx]), int(ends[idx] - 1)
+
+
+def _scan_vertical_arrow(image_path: str, x_in: float, dpi: int = 300,
+                         search_radius_in: float = 0.4
+                         ) -> tuple[int, int] | None:
+    """Find the longest contiguous dark vertical run near a given x-coordinate.
+
+    Used to locate a dimension arrow on the rendered page when only its
+    label position is known. *x_in* is the x-coordinate (in inches) of
+    the label's center; we scan a band of columns ±search_radius_in
+    around it. Returns (y_start_px, y_end_px) of the longest dark run,
+    or None if nothing usable is found.
+    """
+    img = Image.open(image_path)
+    pixels = np.array(img)
+    if pixels.ndim == 3:
+        gray = np.mean(pixels[:, :, :3], axis=2)
+    else:
+        gray = pixels.astype(float)
+    H, W = gray.shape
+    x_px = int(x_in * dpi)
+    radius = int(search_radius_in * dpi)
+    x0 = max(0, x_px - radius)
+    x1 = min(W, x_px + radius)
+    step = max(1, (x1 - x0) // 80)
+    best = (0, 0, 0)  # (length, y_start, y_end)
+    for x in range(x0, x1, step):
+        L, s, e = _longest_dark_run_pos(gray[:, x])
+        if L > best[0]:
+            best = (L, s, e)
+    if best[0] < int(0.5 * dpi):  # require at least 0.5 inch
+        return None
+    return best[1], best[2]
+
+
+def _scan_horizontal_arrow(image_path: str, y_in: float, dpi: int = 300,
+                           search_radius_in: float = 0.4
+                           ) -> tuple[int, int] | None:
+    """Mirror of _scan_vertical_arrow for horizontal arrows."""
+    img = Image.open(image_path)
+    pixels = np.array(img)
+    if pixels.ndim == 3:
+        gray = np.mean(pixels[:, :, :3], axis=2)
+    else:
+        gray = pixels.astype(float)
+    H, W = gray.shape
+    y_px = int(y_in * dpi)
+    radius = int(search_radius_in * dpi)
+    y0 = max(0, y_px - radius)
+    y1 = min(H, y_px + radius)
+    step = max(1, (y1 - y0) // 80)
+    best = (0, 0, 0)
+    for y in range(y0, y1, step):
+        L, s, e = _longest_dark_run_pos(gray[y, :])
+        if L > best[0]:
+            best = (L, s, e)
+    if best[0] < int(0.5 * dpi):
+        return None
+    return best[1], best[2]
+
+
+def detect_artwork_bbox_pixels(
+    image_path: str,
+    clp_region_px: tuple[float, float, float, float] | None = None,
+) -> tuple[int, int, int, int] | None:
+    """
+    Detect the artwork rectangle by finding the dimension arrows in the
+    page margins. Returns (x_min, y_min, x_max, y_max) in pixel coords,
+    or None if no clear horizontal/vertical arrows are found.
+
+    The horizontal arrow's endpoints give the artwork's left/right edges;
+    the vertical arrow's endpoints give the top/bottom edges.
+
+    If *clp_region_px* is given (x_min, y_min, x_max, y_max in pixels),
+    only arrows that bracket that region are considered — this targets
+    the BACK panel (which contains the CLP block) instead of any other
+    panel on the same page (e.g. the front face).
+    """
+    img = Image.open(image_path)
+    pixels = np.array(img)
+    if pixels.ndim == 3:
+        gray = np.mean(pixels[:, :, :3], axis=2)
+    else:
+        gray = pixels.astype(float)
+    H, W = gray.shape
+
+    # When we don't know where to look, require a long arrow to avoid
+    # locking onto noise. When we DO know the CLP block, an arrow that
+    # merely brackets the block is enough.
+    if clp_region_px is not None:
+        cx0, cy0, cx1, cy1 = clp_region_px
+        min_h_span = max(50, int((cx1 - cx0) * 0.9))
+        min_v_span = max(50, int((cy1 - cy0) * 0.9))
+    else:
+        min_h_span = min_v_span = max(400, int(min(H, W) * 0.30))
+
+    # Sample rows / columns (full scan would be slow on 4000×4000 renders).
+    row_step = max(1, H // 600)
+    col_step = max(1, W // 600)
+
+    if clp_region_px is not None:
+        cx0, cy0, cx1, cy1 = clp_region_px
+        # The arrow must enclose the CLP block (with a small slack) so
+        # we lock onto the back panel's dimension arrows.
+        slack_x = max(20, int((cx1 - cx0) * 0.05))
+        slack_y = max(20, int((cy1 - cy0) * 0.05))
+
+        def h_ok(s: int, e: int) -> bool:
+            return s <= cx0 + slack_x and e >= cx1 - slack_x
+
+        def v_ok(s: int, e: int) -> bool:
+            return s <= cy0 + slack_y and e >= cy1 - slack_y
+    else:
+        def h_ok(s: int, e: int) -> bool:
+            return True
+
+        def v_ok(s: int, e: int) -> bool:
+            return True
+
+    # Pick the LONGEST dark run that brackets the CLP block (or the
+    # longest overall when no CLP region is given). The dimension arrows
+    # are the longest near-edge runs that span the panel.
+    best_h = (0, 0, 0, 0)  # (length, x_start, x_end, y)
+    for y in range(0, H, row_step):
+        L, s, e = _longest_dark_run_pos(gray[y, :])
+        if L > best_h[0] and h_ok(s, e):
+            best_h = (L, s, e, y)
+
+    if best_h[0] < min_h_span:
+        return None
+
+    # The vertical dimension arrow sits in the margin just outside the
+    # panel (left or right of the horizontal arrow's endpoints). Scanning
+    # only those margin bands avoids long page-border lines elsewhere.
+    h_x0, h_x1 = best_h[1], best_h[2]
+    margin = max(20, int((h_x1 - h_x0) * 0.15))
+    left_band = range(max(0, h_x0 - margin), min(W, h_x0 + 5), col_step)
+    right_band = range(max(0, h_x1 - 5), min(W, h_x1 + margin), col_step)
+
+    best_v = (0, 0, 0, 0)  # (length, y_start, y_end, x)
+    for x in list(left_band) + list(right_band):
+        L, s, e = _longest_dark_run_pos(gray[:, x])
+        if L > best_v[0] and v_ok(s, e):
+            best_v = (L, s, e, x)
+
+    if best_v[0] < min_v_span:
+        return None
+
+    # Horizontal arrow defines left/right; vertical arrow defines top/bottom.
+    return (best_h[1], best_v[1], best_h[2], best_v[2])
+
+
+def artwork_bbox_from_dimensions(
+    rendered_path: str,
+    region: tuple[float, float, float, float],
+    detected_dims: list[dict],
+    pages: list,
+) -> tuple[int, int, int, int] | None:
+    """Derive the back-panel pixel bbox from detected dimension arrows.
+
+    Used when pixel-based arrow detection (``detect_artwork_bbox_pixels``)
+    fails to bracket the CLP region. Strategy:
+      1. Take the largest horizontal arrow value as panel WIDTH (mm) and
+         the largest vertical arrow value as panel HEIGHT (mm).
+      2. Locate the FRONT panel from the arrow LABEL positions.
+      3. Mirror across the page's vertical centerline if the CLP block is
+         on the opposite half — that is the back panel.
+      4. Slide / clamp so the rectangle actually encloses the CLP block.
+
+    Returns ``(x_min, y_min, x_max, y_max)`` in render pixels, or ``None``
+    when no horizontal+vertical pair is available.
+    """
+    h_dims = [d for d in detected_dims if d["direction"] == "horizontal"]
+    v_dims = [d for d in detected_dims if d["direction"] == "vertical"]
+    max_h = max(h_dims, key=lambda d: d["value_mm"]) if h_dims else None
+    max_v = max(v_dims, key=lambda d: d["value_mm"]) if v_dims else None
+
+    if max_h and max_v:
+        page = pages[0]
+        page_w = getattr(page, "width", None)
+        page_h = getattr(page, "height", None)
+        panel_w_in = max_h["value_mm"] / 25.4
+        panel_h_in = max_v["value_mm"] / 25.4
+
+        front_cx = max_h["cx"]
+
+        v_arrow = _scan_vertical_arrow(rendered_path, max_v["cx"])
+        if v_arrow is not None:
+            front_y0 = v_arrow[0] / _RENDER_DPI
+            front_y1 = v_arrow[1] / _RENDER_DPI
+        else:
+            clp_cy = (region[1] + region[3]) / 2.0
+            front_y0 = clp_cy - panel_h_in / 2.0
+            front_y1 = front_y0 + panel_h_in
+        front_x0 = front_cx - panel_w_in / 2.0
+        front_x1 = front_x0 + panel_w_in
+
+        clp_cx = (region[0] + region[2]) / 2.0
+        front_panel_cx = (front_x0 + front_x1) / 2.0
+        if page_w and ((clp_cx > page_w / 2.0) != (front_panel_cx > page_w / 2.0)):
+            new_cx = page_w - front_panel_cx
+            back_x0 = new_cx - panel_w_in / 2.0
+            back_x1 = back_x0 + panel_w_in
+            back_y0, back_y1 = front_y0, front_y1
+        else:
+            back_x0, back_y0 = front_x0, front_y0
+            back_x1, back_y1 = front_x1, front_y1
+
+        cx0_clp, cy0_clp, cx1_clp, cy1_clp = region
+        if back_x0 > cx0_clp:
+            back_x0 = cx0_clp
+            back_x1 = back_x0 + panel_w_in
+        if back_x1 < cx1_clp:
+            back_x1 = cx1_clp
+            back_x0 = back_x1 - panel_w_in
+        if back_y0 > cy0_clp:
+            back_y0 = cy0_clp
+            back_y1 = back_y0 + panel_h_in
+        if back_y1 < cy1_clp:
+            back_y1 = cy1_clp
+            back_y0 = back_y1 - panel_h_in
+
+        if page_w:
+            if back_x1 > page_w:
+                back_x1 = page_w
+                back_x0 = back_x1 - panel_w_in
+            if back_x0 < 0:
+                back_x0 = 0.0
+                back_x1 = panel_w_in
+        if page_h:
+            if back_y1 > page_h:
+                back_y1 = page_h
+                back_y0 = back_y1 - panel_h_in
+            if back_y0 < 0:
+                back_y0 = 0.0
+                back_y1 = panel_h_in
+
+        return (
+            int(back_x0 * _RENDER_DPI),
+            int(back_y0 * _RENDER_DPI),
+            int(back_x1 * _RENDER_DPI),
+            int(back_y1 * _RENDER_DPI),
+        )
+
+    # Last resort: union CLP block + dimension annotation bboxes.
+    xs = [region[0], region[2]]
+    ys = [region[1], region[3]]
+    for d in detected_dims:
+        b = d.get("bbox")
+        if not b:
+            continue
+        xs.extend([b["x_min"], b["x_max"]])
+        ys.extend([b["y_min"], b["y_max"]])
+    x0, y0 = min(xs), min(ys)
+    x1, y1 = max(xs), max(ys)
+    return (
+        int(x0 * _RENDER_DPI),
+        int(y0 * _RENDER_DPI),
+        int(x1 * _RENDER_DPI),
+        int(y1 * _RENDER_DPI),
+    )
 
 
 def calibrate_from_arrows(image_path: str,
@@ -128,8 +405,9 @@ def _render_pdf_page(pdf_path: str, dpi: int = _RENDER_DPI) -> str:
 # Dimension extraction from OCR text
 # ---------------------------------------------------------------------------
 
-# Matches: "160 mm", "230 mm", "89. mm", "195. mm", "138,7", "241,4"
-_DIM_WITH_UNIT_RE = re.compile(r'^(\d+)\s*\.?\s*mm$', re.IGNORECASE)
+# Matches: "160 mm", "230 mm", "89. mm", "195. mm",
+# "133,1 mm", "133.1 mm". Decimal separator may be "." or ",".
+_DIM_WITH_UNIT_RE = re.compile(r'^(\d+)(?:[.,](\d+))?\s*\.?\s*mm$', re.IGNORECASE)
 _DIM_EUROPEAN_RE = re.compile(r'^(\d+),(\d+)$')
 
 
@@ -151,10 +429,14 @@ def extract_dimensions(pages: list, clp_region=None) -> list[dict]:
             text = line.content.strip()
             value_mm = None
 
-            # Pattern 1: number + "mm" suffix (e.g. "160 mm", "89. mm")
+            # Pattern 1: number + "mm" suffix (e.g. "160 mm", "89. mm",
+            # "133,1 mm", "133.1 mm")
             m = _DIM_WITH_UNIT_RE.match(text)
             if m:
-                value_mm = float(m.group(1))
+                if m.group(2):
+                    value_mm = float(f"{m.group(1)}.{m.group(2)}")
+                else:
+                    value_mm = float(m.group(1))
 
             # Pattern 2: European decimal without unit (e.g. "138,7")
             if value_mm is None:
@@ -186,6 +468,7 @@ def extract_dimensions(pages: list, clp_region=None) -> list[dict]:
                 "text": text,
                 "cx": round(cx, 2),
                 "cy": round(cy, 2),
+                "bbox": _polygon_bbox(poly),
             })
 
     # ---- Filter to backside (CLP side) dimensions only ----
@@ -207,40 +490,66 @@ def extract_dimensions(pages: list, clp_region=None) -> list[dict]:
 # Region-of-interest: find the CLP/GHS regulatory text block
 # ---------------------------------------------------------------------------
 
-# CLP signal words (multilingual)
+# CLP signal words (multilingual, accent-insensitive)
 _CLP_SIGNAL_WORDS = re.compile(
     r'\b(danger|warning|'
-    r'varování|pozor|nebezpečí|'        # Czech
-    r'varovanie|nebezpečenstvo|'        # Slovak
-    r'achtung|gefahr|'                  # German
-    r'avertissement|'                   # French
-    r'atención|peligro|'               # Spanish
-    r'atenção|perigo|'                 # Portuguese
-    r'attenzione|pericolo|'            # Italian
-    r'uwaga|niebezpieczeństwo|'        # Polish
-    r'veszély|figyelem|'               # Hungarian
-    r'waarschuwing|gevaar)\b',         # Dutch
+    r'varován[ií]|pozor|nebezpe[čc][íi]|'        # Czech
+    r'varovanie|nebezpe[čc]enstvo|'              # Slovak
+    r'achtung|gefahr|'                           # German
+    r'avertissement|'                            # French
+    r'atenci[óo]n|peligro|'                      # Spanish
+    r'aten[çc][ãa]o|perigo|'                     # Portuguese
+    r'attenzione|pericolo|'                      # Italian
+    r'uwaga|niebezpiecze[nń]stwo|'               # Polish
+    r'vesz[éerr]ly|figyelem|'                    # Hungarian
+    r'waarschuwing|gevaar)\b',                   # Dutch
     re.IGNORECASE,
 )
 
 # Content markers that appear AFTER the CLP block (composition, dosage, etc.)
 _POST_CLP_MARKERS = re.compile(
-    r'\b(obsah|zloženie|složení|ingredients?|composition|'
-    r'dávkování|dávkovanie|dosage|'
+    r'(\b(obsah|zlo[žz]enie|slo[žz]en[ií]|ingredients?|composition|'
+    r'inhaltsstoff\w*|sastojci|sastojaka|sestavine|sastav|sk[lł]adniki|'
+    r'ingr[eé]dient\w*|ingredient[ei]\w*|ingredient[oa]s|'
+    r'[öo]sszetev[oő]k|samenstelling|'
+    r'd[áa]vkov[áa]n[ií]|dosage|dosering|dosaggio|dosificaci[óo]n|'
     r'contiene entre otros ingredientes|'
-    r'composición|zusammensetzung|'
+    r'composici[óo]n|zusammensetzung|'
     r'contains among other|'
-    r'tensioactivos)\b',
+    r'tensioactivos)\b|\(inci\))',
     re.IGNORECASE,
 )
 
-# Language prefix at start of a line (e.g. "CZ:", "SK:")
-_LANG_PREFIX = re.compile(r'^\s*[A-Z]{2}\s*:')
+# End-of-CLP markers: the CLP block typically ends with a contact phone
+# number or a manufacturer / locale website. Match common shapes:
+#   - URLs:   www.henkel.si, http(s)://..., henkel.de
+#   - Phones: +43 1 ..., 0800 ..., 00 800 ..., (01) 711..., tel: ...
+_CLP_END_MARKERS = re.compile(
+    r'(www\.[a-z0-9\-]+\.[a-z]{2,}|'
+    r'https?://|'
+    r'\btel\.?\s*[:.]?\s*[+\d]|'
+    r'\+\s*\d[\d\s\-/().]{6,}|'
+    r'\b00\s*\d{2,3}[\s\-/]\d|'
+    r'\b0\d{2,4}[\s\-/]\d{3,}|'
+    r'\b\d{3,4}[\s\-/]\d{3,}[\s\-/]\d{2,})',
+    re.IGNORECASE,
+)
+
+# Language prefix at the start of a line. Matches both the colon style
+# ("CZ:", "AT:", "DE:") and the dash style ("CZ – Přípravek …",
+# "PL - Płyn …"). The dash may be hyphen, en-dash or em-dash.
+_LANG_PREFIX = re.compile(r'^\s*[A-Z]{2}\s*[:\-–—]')
 
 
-def find_clp_block(pages: list) -> tuple[float, float, float, float] | None:
+def find_clp_block(pages: list):
     """
     Locate the CLP/GHS regulatory safety text block on the label.
+
+    Returns ``(bbox, corners)`` where ``bbox`` is the axis-aligned
+    ``(x_min, y_min, x_max, y_max)`` in the page's native unit and
+    ``corners`` is a list of 4 ``(x, y)`` points in reading order
+    (TL, TR, BR, BL) for the *rotated* rectangle aligned with the text.
+    Returns ``(None, None)`` when no CLP block is found.
 
     The CLP block is the complete regulatory safety section required under
     CLP/GHS regulations, including all languages as printed. It includes:
@@ -248,27 +557,23 @@ def find_clp_block(pages: list) -> tuple[float, float, float, float] | None:
       - Hazard statements (H-phrases)
       - Precautionary statements (P-phrases)
       - Supplemental EUH statements
-      - First aid instructions
-      - Emergency instructions
-      - Poison centre / emergency contact details
-      - Emergency telephone numbers
+      - First aid instructions / Emergency instructions
+      - Poison centre / emergency contact details and phone numbers
       - Toxicology or medical advice text
 
-    It does NOT include:
-      - Product descriptions or marketing text
-      - Composition / ingredients lists
-      - Dosage tables
-      - Manufacturer / design / print metadata
+    It does NOT include product descriptions, marketing text, composition
+    lists, dosage tables, or manufacturer/design metadata.
 
     Strategy:
       1. Find the "!" GHS hazard pictogram as area anchor.
-      2. Collect nearby text lines in the same column.
-      3. Extend a contiguous block around the anchor.
-      4. Trim the top to the first CLP signal word.
-      5. Trim the bottom to exclude post-CLP content (composition, dosage).
-      6. If no "!" found, fall back to scanning for signal words directly.
-
-    Returns (x_min, y_min, x_max, y_max) in the page's native unit, or None.
+      2. Establish a local reading frame from the anchor's polygon
+         (handles 0\u00b0 / 90\u00b0 / 180\u00b0 / 270\u00b0 rotated text).
+      3. Collect candidate lines in the local "column" around the anchor.
+      4. Extend a contiguous block in both directions in the local frame.
+      5. Snap the top to the GHS pictogram's top edge.
+      6. Trim the bottom before the first composition/ingredients marker.
+      7. Compute a tight bbox in the local frame and project the 4
+         corners back to page coordinates.
     """
 
     for page in pages:
@@ -279,21 +584,25 @@ def find_clp_block(pages: list) -> tuple[float, float, float, float] | None:
         page_unit = getattr(page, "unit", None) or "pixel"
         if page_unit == "inch":
             gap_threshold = 0.25   # inches
-            col_left = 4.0         # inches – max left offset from anchor
-            col_right = 5.0        # inches – max right offset from anchor
+            col_left = 1.0         # inches – max left offset from anchor
+            col_right = 3.5        # inches – max right offset from anchor (text column width)
+            col_perp = 5.0         # inches – max perpendicular offset (block height)
         else:
             gap_threshold = 30     # pixels
-            col_left = 400         # pixels
-            col_right = 500        # pixels
+            col_left = 100         # pixels
+            col_right = 350        # pixels
+            col_perp = 500         # pixels
 
         # ---- Step 1: Find the "!" GHS hazard pictogram ----
         bang_x = bang_y_top = bang_y_bot = None
+        bang_polygon = None
         for line in lines:
             if line.content.strip() == "!" and line.polygon and len(line.polygon) >= 8:
                 p = line.polygon
                 bang_x = p[0]
                 bang_y_top = min(p[1], p[3])
                 bang_y_bot = max(p[5], p[7])
+                bang_polygon = p
                 break
 
         # Fallback: use first line containing a CLP signal word
@@ -305,37 +614,113 @@ def find_clp_block(pages: list) -> tuple[float, float, float, float] | None:
                         bang_x = p[0]
                         bang_y_top = min(p[1], p[3])
                         bang_y_bot = max(p[5], p[7])
+                        bang_polygon = p
                         break
 
         if bang_x is None:
             continue
 
-        bang_cy = (bang_y_top + bang_y_bot) / 2
+        # ---- Compute local axes from the anchor's polygon -----------------
+        # Azure DI polygons go (top-left, top-right, bottom-right, bottom-left)
+        # in *reading* order. The vector TL→TR is the reading direction;
+        # TL→BL is the line-stacking direction (perpendicular to reading).
+        # For upright text these are (1,0) and (0,1); for sideways text
+        # they rotate accordingly.
+        ax_read, ay_read = (
+            bang_polygon[2] - bang_polygon[0],
+            bang_polygon[3] - bang_polygon[1],
+        )
+        ax_down, ay_down = (
+            bang_polygon[6] - bang_polygon[0],
+            bang_polygon[7] - bang_polygon[1],
+        )
+        rl = math.hypot(ax_read, ay_read) or 1.0
+        dl = math.hypot(ax_down, ay_down) or 1.0
+        ux_r, uy_r = ax_read / rl, ay_read / rl   # unit reading vector
+        ux_d, uy_d = ax_down / dl, ay_down / dl   # unit down vector
+        bang_anchor_x = (bang_polygon[0] + bang_polygon[4]) / 2
+        bang_anchor_y = (bang_polygon[1] + bang_polygon[5]) / 2
 
-        # ---- Step 2: Collect candidate lines in the same column ----
+        def to_local(px: float, py: float) -> tuple[float, float]:
+            """Project page-coords onto (reading, down) axes from the anchor."""
+            dx = px - bang_anchor_x
+            dy = py - bang_anchor_y
+            return dx * ux_r + dy * uy_r, dx * ux_d + dy * uy_d
+
+        # ---- Step 2: Collect candidate lines in the same (local) column --
         candidates = []
         for ln in lines:
             p = ln.polygon
             if not p or len(p) < 8:
                 continue
-            if ln.content.strip() == "!":
+            text = ln.content.strip()
+            if text == "!":
                 continue
-            lx = p[0]
-            if lx < bang_x - col_left or lx > bang_x + col_right:
+            # Skip dimension annotations.
+            if _DIMENSION_ANNOTATION_RE.match(text) or _DIM_EUROPEAN_RE.match(text):
                 continue
-            ly_top = min(p[1], p[3])
-            ly_bot = max(p[5], p[7])
-            candidates.append((ly_top, ly_bot, p, ln.content))
+
+            # Project the line's top-left and bottom-right onto local axes.
+            tl_r, tl_d = to_local(p[0], p[1])
+            br_r, br_d = to_local(p[4], p[5])
+            l_r_min, l_r_max = min(tl_r, br_r), max(tl_r, br_r)
+            l_d_min, l_d_max = min(tl_d, br_d), max(tl_d, br_d)
+
+            # Same-column test in local axes: line must overlap the
+            # anchor's reading-direction span (with slack).
+            if l_r_max < -col_left or l_r_min > col_right:
+                continue
+            # And not be too far perpendicular (column width).
+            if l_d_min > col_perp or l_d_max < -col_perp:
+                continue
+
+            candidates.append((l_d_min, l_d_max, p, ln.content))
 
         if not candidates:
-            return None
+            return None, None
 
         candidates.sort(key=lambda c: c[0])
 
-        # ---- Step 3: Find closest candidate to anchor ----
+        # ---- Refine rotation by averaging across all candidate lines ----
+        # A single polygon (the "!" glyph or one text line) is too small
+        # to give a reliable angle. Compute a length-weighted mean
+        # reading direction from every candidate line, then re-project.
+        sx = sy = 0.0
+        for _, _, p, _ in candidates:
+            vx = p[2] - p[0]
+            vy = p[3] - p[1]
+            length = math.hypot(vx, vy)
+            if length > 0:
+                # Weight by length so long lines dominate.
+                sx += vx
+                sy += vy
+        norm = math.hypot(sx, sy)
+        if norm > 0:
+            ux_r, uy_r = sx / norm, sy / norm
+            # Packaging text is virtually always rotated by exactly
+            # 0°, 90°, 180° or 270° relative to the page. Snap to the
+            # nearest cardinal direction to remove sub-degree jitter
+            # from OCR polygon noise.
+            cardinals = [(1.0, 0.0), (0.0, 1.0), (-1.0, 0.0), (0.0, -1.0)]
+            ux_r, uy_r = max(cardinals, key=lambda v: ux_r * v[0] + uy_r * v[1])
+            # Down axis = reading axis rotated 90° clockwise in screen
+            # coords (y grows downward).
+            ux_d, uy_d = -uy_r, ux_r
+            # Re-project all candidates with the refined axes.
+            new_cands = []
+            for _, _, p, txt in candidates:
+                tl_r, tl_d = to_local(p[0], p[1])
+                br_r, br_d = to_local(p[4], p[5])
+                d_min = min(tl_d, br_d)
+                d_max = max(tl_d, br_d)
+                new_cands.append((d_min, d_max, p, txt))
+            new_cands.sort(key=lambda c: c[0])
+            candidates = new_cands
+
+        # ---- Step 3: Find closest candidate to anchor (local 'down' axis) -
         anchor_idx = min(
             range(len(candidates)),
-            key=lambda i: abs((candidates[i][0] + candidates[i][1]) / 2 - bang_cy),
+            key=lambda i: abs((candidates[i][0] + candidates[i][1]) / 2),
         )
 
         # ---- Step 4: Extend contiguous block in both directions ----
@@ -353,40 +738,137 @@ def find_clp_block(pages: list) -> tuple[float, float, float, float] | None:
                 break
             bot_idx = i
 
-        # ---- Step 5: Trim top – first line with a CLP signal word ----
-        signal_idx = None
+        # ---- Step 5: Anchor top near the GHS pictogram, but include any
+        # CLP-style header line(s) that sit ON or just ABOVE the pictogram
+        # row. CLP blocks commonly start with a language prefix
+        # ("AT:", "DE:", "SI:", ...) printed alongside the first hazard
+        # word ("Waschmittel", "Achtung", "Gefahr", ...). We expand the
+        # top whenever the previous candidate either overlaps the
+        # pictogram row vertically or is a language-prefix / signal-word
+        # line within ~2 pictogram-heights above it. ----
+        bang_d_vals = [to_local(bang_polygon[i], bang_polygon[i + 1])[1]
+                       for i in (0, 2, 4, 6)]
+        bang_d_min = min(bang_d_vals)
+        bang_d_max = max(bang_d_vals)
+        bang_d_height = max(bang_d_max - bang_d_min, 1e-6)
+
+        # Find earliest candidate whose vertical span reaches at-or-below
+        # the pictogram top.
+        new_top = next(
+            (i for i, c in enumerate(candidates) if c[1] >= bang_d_min),
+            None,
+        )
+        if new_top is not None:
+            top_idx = max(top_idx, new_top)
+
+        # Walk back through near-by header / signal-word lines, AND look
+        # further up for a language-prefix line ("CZ \u2013 ...", "AT: ...")
+        # that opens the CLP block — its first locale typically sits a
+        # few lines above the pictogram. We keep walking back as long as
+        # gaps between consecutive lines stay small (no large block break).
+        small_gap = bang_d_height * 1.2
+        while top_idx > 0:
+            prev_d_min, prev_d_max, _, prev_text = candidates[top_idx - 1]
+            cur_d_min = candidates[top_idx][0]
+            gap = cur_d_min - prev_d_max
+
+            overlaps = prev_d_max >= bang_d_min - bang_d_height * 0.25
+            is_header = bool(_LANG_PREFIX.match(prev_text))
+            is_signal = bool(_CLP_SIGNAL_WORDS.search(prev_text))
+
+            if overlaps:
+                top_idx -= 1
+                continue
+            # Pull in a header / signal line whenever the gap is small.
+            if (is_header or is_signal) and gap < small_gap:
+                top_idx -= 1
+                continue
+            # Pull in any line above as long as it sits in the CLP column
+            # AND the gap to the next line stays small AND there is still
+            # an unseen header line not too far above (search ahead up
+            # to 6 lines).
+            if gap < small_gap:
+                ahead_has_header = any(
+                    _LANG_PREFIX.match(candidates[k][3]) or
+                    _CLP_SIGNAL_WORDS.search(candidates[k][3])
+                    for k in range(max(0, top_idx - 7), top_idx)
+                )
+                if ahead_has_header:
+                    top_idx -= 1
+                    continue
+            break
+
+        # ---- Step 6: Trim the bottom of the CLP block.
+        # (a) cap just BEFORE the first composition/ingredients marker;
+        # (b) within that range, snap to the LAST phone/website line. ----
         for i in range(top_idx, bot_idx + 1):
-            if _CLP_SIGNAL_WORDS.search(candidates[i][3]):
-                signal_idx = i
-                break
-
-        if signal_idx is not None:
-            top_idx = signal_idx
-            # Include preceding line if it starts with a language prefix
-            # (e.g. "CZ: Prací prostředek." before "Varování. ...")
-            if signal_idx > 0:
-                prev = signal_idx - 1
-                gap = candidates[signal_idx][0] - candidates[prev][1]
-                if gap <= gap_threshold and _LANG_PREFIX.match(candidates[prev][3]):
-                    top_idx = prev
-
-        # ---- Step 6: Trim bottom – cut before first post-CLP content ----
-        # Scan forward from the signal word to find the first line that
-        # matches a composition / ingredients marker and cut just before it.
-        for i in range(top_idx + 1, bot_idx + 1):
             if _POST_CLP_MARKERS.search(candidates[i][3]):
-                bot_idx = i - 1
+                bot_idx = max(top_idx, i - 1)
                 break
 
-        # ---- Step 7: Compute bounding box ----
-        block_polys = [c[2] for c in candidates[top_idx:bot_idx + 1]]
+        last_end = None
+        for i in range(top_idx, bot_idx + 1):
+            if _CLP_END_MARKERS.search(candidates[i][3]):
+                last_end = i
+        if last_end is not None:
+            bot_idx = last_end
+            # The phone/website is typically followed by 1–2 trailing
+            # address lines (e.g. "Republica Moldova."). Extend
+            # forward through small-gap, ingredients-free lines.
+            extra = 0
+            j = bot_idx + 1
+            while j < len(candidates) and extra < 2:
+                if _POST_CLP_MARKERS.search(candidates[j][3]):
+                    break
+                gap = candidates[j][0] - candidates[j - 1][1]
+                if gap > gap_threshold:
+                    break
+                bot_idx = j
+                extra += 1
+                j += 1
 
-        x_min = min(p[0] for p in block_polys)
-        y_min = min(min(p[1], p[3]) for p in block_polys)
-        x_max = max(max(p[2], p[4]) for p in block_polys)
-        y_max = max(max(p[5], p[7]) for p in block_polys)
-        return (x_min, y_min, x_max, y_max)
-    return None
+        # ---- Step 7: Compute tight bbox in the LOCAL frame, then project
+        # the 4 corners back to page coords as a rotated rectangle. ----
+        block_polys = [c[2] for c in candidates[top_idx:bot_idx + 1]]
+        block_polys.append(bang_polygon)
+
+        local_pts = []
+        for poly in block_polys:
+            for i in (0, 2, 4, 6):
+                local_pts.append(to_local(poly[i], poly[i + 1]))
+        r_min = min(p[0] for p in local_pts)
+        r_max = max(p[0] for p in local_pts)
+        d_min = min(p[1] for p in local_pts)
+        d_max = max(p[1] for p in local_pts)
+
+        # Pad the TOP and SIDES (around the pictogram) just enough for
+        # the GHS diamond border – the polygon covers only the "!" glyph.
+        # Do NOT pad the bottom: the last CLP line (phone/website) is
+        # already the true end of the block.
+        pad = bang_d_height * 0.15
+        r_min -= pad
+        r_max += pad
+        d_min -= pad
+
+        # Local→page transform: page = anchor + r * (ux_r, uy_r) + d * (ux_d, uy_d)
+        def to_page(r: float, d: float) -> tuple[float, float]:
+            return (
+                bang_anchor_x + r * ux_r + d * ux_d,
+                bang_anchor_y + r * uy_r + d * uy_d,
+            )
+
+        # Reading order: TL, TR, BR, BL.
+        corners = [
+            to_page(r_min, d_min),
+            to_page(r_max, d_min),
+            to_page(r_max, d_max),
+            to_page(r_min, d_max),
+        ]
+        xs = [c[0] for c in corners]
+        ys = [c[1] for c in corners]
+        bbox = (min(xs), min(ys), max(xs), max(ys))
+        return bbox, corners
+    return None, None
 
 
 def line_in_region(polygon: list[float], region: tuple) -> bool:
@@ -398,20 +880,73 @@ def line_in_region(polygon: list[float], region: tuple) -> bool:
 
 
 def span_in_region(span, content: str, lines: list, region: tuple) -> bool:
+    """Deprecated: text-based matching is ambiguous when the same short
+    string appears in lines both inside and outside the region. Kept only
+    for backward compatibility; new code should use
+    :func:`_in_region_offset_ranges` + :func:`_span_overlaps_ranges`.
     """
-    Check whether a style-span falls inside the region by matching its
-    text to lines that are inside the region.
+    return _span_overlaps_ranges(span, _in_region_offset_ranges(lines, region))
+
+
+def _in_region_offset_ranges(lines, region):
+    """Return a sorted list of ``(start, end)`` content offsets covered by
+    lines whose polygon centre falls inside *region*.
+
+    Azure DI exposes ``line.spans`` (a list of
+    :class:`DocumentSpan(offset, length)`) describing exactly which slice
+    of ``result.content`` each line covers, so we can filter style-spans
+    by offset without ambiguous text matching.
     """
-    span_text = content[span.offset: span.offset + span.length]
+    if region is None or not lines:
+        return []
+    ranges = []
     for line in lines:
-        p = line.polygon
-        if not p or len(p) < 8:
+        p = getattr(line, "polygon", None)
+        if not p or len(p) < 8 or not line_in_region(p, region):
             continue
-        if not line_in_region(p, region):
+        for s in (getattr(line, "spans", None) or []):
+            length = getattr(s, "length", 0) or 0
+            if length <= 0:
+                continue
+            offset = getattr(s, "offset", 0) or 0
+            ranges.append((offset, offset + length))
+    ranges.sort()
+    # Merge adjacent / overlapping ranges for faster lookup.
+    merged = []
+    for r0, r1 in ranges:
+        if merged and r0 <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(merged[-1][1], r1))
+        else:
+            merged.append((r0, r1))
+    return merged
+
+
+def _span_overlaps_ranges(span, ranges) -> bool:
+    """Return True if the style ``span`` overlaps any of ``ranges``."""
+    if not ranges:
+        return False
+    s0 = getattr(span, "offset", 0) or 0
+    s1 = s0 + (getattr(span, "length", 0) or 0)
+    if s1 <= s0:
+        return False
+    for r0, r1 in ranges:
+        if r1 <= s0:
             continue
-        if span_text in line.content:
-            return True
+        if r0 >= s1:
+            break
+        return True
     return False
+
+
+def _find_line_for_offset(offset: int, lines):
+    """Return ``(polygon, line_text)`` for the line containing *offset*."""
+    for line in (lines or []):
+        for s in (getattr(line, "spans", None) or []):
+            o = getattr(s, "offset", 0) or 0
+            length = getattr(s, "length", 0) or 0
+            if o <= offset < o + length:
+                return getattr(line, "polygon", None), getattr(line, "content", "")
+    return None, None
 
 
 # ---------------------------------------------------------------------------
@@ -489,6 +1024,7 @@ def check_text_colors(styles: list, content: str,
                       lines: list = None, region: tuple = None) -> list[dict]:
     """Identify text spans whose colour or background violates the rule."""
     violations = []
+    region_ranges = _in_region_offset_ranges(lines, region) if region else None
 
     for style in styles:
         color = getattr(style, "color", None)
@@ -499,12 +1035,14 @@ def check_text_colors(styles: list, content: str,
 
         spans = style.spans or []
         for span in spans:
-            # If a region filter is active, skip spans outside it
-            if region and lines and not span_in_region(span, content, lines, region):
+            # If a region filter is active, skip spans outside it.
+            # Match by content offset (not text) to avoid leaking
+            # short/duplicated strings from outside the region.
+            if region_ranges is not None and not _span_overlaps_ranges(span, region_ranges):
                 continue
 
             text_snippet = content[span.offset: span.offset + span.length][:80]
-            poly, _line_txt = _find_span_line(span, content, lines, region)
+            poly, _line_txt = _find_line_for_offset(span.offset, lines)
             bbox = _polygon_bbox(poly)
 
             if color and not is_near_black(color):
@@ -572,21 +1110,109 @@ def polygon_baseline_y(polygon: list[float]) -> float:
 
 
 # Regex to detect proof-sheet dimension annotations like "195. mm", "160 mm"
-_DIMENSION_ANNOTATION_RE = re.compile(r'^\d+\.?\s*mm$', re.IGNORECASE)
+_DIMENSION_ANNOTATION_RE = re.compile(r'^\d+(?:[.,]\d+)?\.?\s*mm$', re.IGNORECASE)
+
+# CLP Annex I §1.2.1.4 minimum cap-height (mm) by container nominal capacity.
+# We default to the strictest bracket (≤ 3 L) because the script does not
+# know the pack volume. Override CLP_MIN_CAP_HEIGHT_MM at call site for
+# larger packs:
+#   ≤ 3 L         -> 1.2 mm
+#   3  – 50 L     -> 1.8 mm
+#   50 – 500 L    -> 2.4 mm
+#   > 500 L       -> 3.0 mm
+CLP_MIN_CAP_HEIGHT_MM = 1.2
+
+# Characters whose presence in a word means the polygon includes a
+# descender (or low-hanging punctuation), so the polygon height is NOT a
+# good cap-height proxy. Words containing any of these are excluded from
+# cap-height estimation.
+_DESCENDER_CHARS = set("gjpqyGJQY,;()[]{}_")
+
+
+def _word_cap_height(word) -> float | None:
+    """Return polygon height of *word* if it has no descenders, else None."""
+    poly = getattr(word, "polygon", None)
+    content = getattr(word, "content", "") or ""
+    if not poly or len(poly) < 8 or not content:
+        return None
+    if any(ch in _DESCENDER_CHARS for ch in content):
+        return None
+    h = polygon_height(poly)
+    return h if h > 0 else None
+
+
+def _line_cap_height(line) -> float:
+    """Estimate a line's cap/x-height from its descender-free word polygons.
+
+    Uses the median height of qualifying words (more robust than the
+    mean against OCR polygon noise). Falls back to a descender-corrected
+    line-polygon height when DI returns no usable words.
+    """
+    words = getattr(line, "words", None) or []
+    heights = [h for h in (_word_cap_height(w) for w in words) if h]
+    if heights:
+        heights.sort()
+        return heights[len(heights) // 2]
+    poly = getattr(line, "polygon", None)
+    if not poly:
+        return 0.0
+    return polygon_height(poly) * (1 - DESCENDER_RATIO)
+
+
+def _group_paragraphs(line_metrics: list) -> list[list]:
+    """Group consecutive (sorted) lines into logical paragraphs.
+
+    Splits a paragraph when:
+      - baseline-to-baseline gap > 2.5 × prior cap-height (block break);
+      - cap-height changes by > 25 % (header → body, language switch);
+      - the next line opens with a CLP language prefix ("DE:", "AT –", …).
+    """
+    if not line_metrics:
+        return []
+    paragraphs = [[line_metrics[0]]]
+    for prev, curr in zip(line_metrics, line_metrics[1:]):
+        _, _, prev_cap, _, prev_poly = prev
+        _, _, curr_cap, curr_text, curr_poly = curr
+
+        prev_bl = polygon_baseline_y(prev_poly)
+        curr_bl = polygon_baseline_y(curr_poly)
+        bl_gap = curr_bl - prev_bl
+
+        ref_cap = max(prev_cap, 1e-6)
+        big_gap = bl_gap > 2.5 * ref_cap
+        size_jump = (max(prev_cap, curr_cap)
+                     / max(min(prev_cap, curr_cap), 1e-6)) > 1.25
+        is_lang = bool(_LANG_PREFIX.match(curr_text))
+
+        if big_gap or size_jump or is_lang:
+            paragraphs.append([curr])
+        else:
+            paragraphs[-1].append(curr)
+    return paragraphs
 
 
 def check_line_spacing(pages: list, region: tuple = None,
                        px_per_mm: float = 0.0,
                        units: str = 'pixels',
-                       mm_per_inch: float = 25.4) -> list[dict]:
+                       mm_per_inch: float = 25.4,
+                       min_cap_height_mm: float = CLP_MIN_CAP_HEIGHT_MM
+                       ) -> list[dict]:
     """
-    For each page, compare consecutive lines to verify that the vertical
-    distance between line tops >= 1.2 * average line height.
+    Per-paragraph CLP legibility check:
 
-    units: 'pixels' (images) or 'inches' (PDFs).
-    For pixels, px_per_mm is used to convert to mm/pt if > 0.
-    For inches, *mm_per_inch* converts to mm (default 25.4 for native PDFs;
-    calibrated value for scanned PDFs).
+      a) `tight_leading` — within a paragraph, baseline-to-baseline
+         distance must be ≥ 1.20 × the paragraph's median cap-height
+         (CLP/GHS legibility rule of thumb).
+      b) `font_too_small` — the paragraph's median cap-height in mm
+         must be ≥ *min_cap_height_mm* (CLP Annex I §1.2.1.4).
+
+    Lines are grouped into paragraphs by language prefix, gap and
+    cap-height change so that headers, signal words and inter-language
+    spacing don't pollute the within-paragraph leading metric.
+
+    *units* is ``'pixels'`` (images) or ``'inches'`` (PDFs). For pixels,
+    *px_per_mm* converts; for inches, *mm_per_inch* converts (calibrated
+    for scanned PDFs, 25.4 for native).
     """
     violations = []
     if units == 'inches':
@@ -601,55 +1227,102 @@ def check_line_spacing(pages: list, region: tuple = None,
         if len(lines) < 2:
             continue
 
-        # Build list of (top_y, height, text) sorted by top_y
+        # Build per-line metrics: (top_y, polygon_height, cap_height, text, polygon)
         line_metrics = []
         for line in lines:
             poly = line.polygon
-            if poly and len(poly) >= 8:
-                # Skip lines outside the region of interest
-                if region and not line_in_region(poly, region):
-                    continue
-                # Skip proof-sheet dimension annotations (e.g. "195. mm")
-                if _DIMENSION_ANNOTATION_RE.match(line.content.strip()):
-                    continue
-                top_y = polygon_top_y(poly)
-                height = polygon_height(poly)
-                line_metrics.append((top_y, height, line.content[:80], poly))
+            if not poly or len(poly) < 8:
+                continue
+            if region and not line_in_region(poly, region):
+                continue
+            if _DIMENSION_ANNOTATION_RE.match(line.content.strip()):
+                continue
+            top_y = polygon_top_y(poly)
+            height = polygon_height(poly)
+            cap_h = _line_cap_height(line)
+            if cap_h <= 0:
+                cap_h = height * (1 - DESCENDER_RATIO)
+            line_metrics.append(
+                (top_y, height, cap_h, line.content[:80], poly))
 
         line_metrics.sort(key=lambda m: m[0])
+        paragraphs = _group_paragraphs(line_metrics)
 
-        for i in range(1, len(line_metrics)):
-            prev_top, prev_h, prev_text, prev_poly = line_metrics[i - 1]
-            curr_top, curr_h, curr_text, curr_poly = line_metrics[i]
-
-            gap = curr_top - prev_top
-            avg_h = (prev_h + curr_h) / 2.0
-            if avg_h <= 0:
+        for para in paragraphs:
+            if not para:
                 continue
 
-            ratio = gap / avg_h
-
-            # Only flag lines that are reasonably close together (same block)
-            # Skip if the gap is huge (different text blocks)
-            if ratio > 3.0:
+            caps = sorted(m[2] for m in para if m[2] > 0)
+            if not caps:
                 continue
+            para_cap = caps[len(caps) // 2]   # median cap-height
 
-            if ratio < 1.20:
-                # Baseline-to-baseline estimation
+            # ----- (b) Absolute font-size check (per paragraph) ------------
+            if mm_per_unit > 0:
+                cap_mm = para_cap * mm_per_unit
+                if cap_mm < min_cap_height_mm:
+                    bb_first = _polygon_bbox(para[0][4]) or {}
+                    bb_last = _polygon_bbox(para[-1][4]) or {}
+                    bbox_para = None
+                    if bb_first and bb_last:
+                        x_mins = [(_polygon_bbox(m[4]) or {}).get("x_min")
+                                  for m in para]
+                        x_maxs = [(_polygon_bbox(m[4]) or {}).get("x_max")
+                                  for m in para]
+                        x_mins = [v for v in x_mins if v is not None]
+                        x_maxs = [v for v in x_maxs if v is not None]
+                        if x_mins and x_maxs:
+                            bbox_para = {
+                                "x_min": round(min(x_mins), 3),
+                                "y_min": bb_first.get("y_min"),
+                                "x_max": round(max(x_maxs), 3),
+                                "y_max": bb_last.get("y_max"),
+                            }
+                    violations.append({
+                        "type": "font_too_small",
+                        "page": page.page_number,
+                        "cap_height_mm": round(cap_mm, 2),
+                        "cap_height_pt": round(cap_mm / 0.3528, 1),
+                        "required_cap_height_mm": min_cap_height_mm,
+                        "first_line": para[0][3],
+                        "last_line": para[-1][3],
+                        "line_count": len(para),
+                        "bbox": bbox_para,
+                    })
+
+            # ----- (a) Per-paragraph leading check -------------------------
+            if para_cap <= 0:
+                continue
+            for i in range(1, len(para)):
+                prev_top, prev_h, _, prev_text, prev_poly = para[i - 1]
+                curr_top, curr_h, _, curr_text, curr_poly = para[i]
+
                 prev_bl = polygon_baseline_y(prev_poly)
                 curr_bl = polygon_baseline_y(curr_poly)
                 bl_gap = curr_bl - prev_bl
-                bl_ratio = bl_gap / avg_h if avg_h > 0 else 0.0
+                if bl_gap <= 0:
+                    continue
+
+                bl_ratio = bl_gap / para_cap
+                if bl_ratio >= 1.20:
+                    continue
+
+                # Legacy top-to-top ratio kept for back-compat reporting.
+                top_gap = curr_top - prev_top
+                avg_h = (prev_h + curr_h) / 2.0
+                legacy_ratio = top_gap / avg_h if avg_h > 0 else 0.0
 
                 entry = {
+                    "type": "tight_leading",
                     "page": page.page_number,
                     "line_above": prev_text,
                     "line_below": curr_text,
-                    "spacing_ratio": round(ratio, 3),
                     "baseline_ratio": round(bl_ratio, 3),
+                    "spacing_ratio": round(legacy_ratio, 3),
                     "required_ratio": 1.20,
-                    "gap_raw": round(gap, 4),
                     "baseline_gap_raw": round(bl_gap, 4),
+                    "cap_height_raw": round(para_cap, 4),
+                    "gap_raw": round(top_gap, 4),
                     "avg_line_height_raw": round(avg_h, 4),
                 }
                 bbox_above = _polygon_bbox(prev_poly)
@@ -659,10 +1332,14 @@ def check_line_spacing(pages: list, region: tuple = None,
                 if bbox_below:
                     entry["bbox_below"] = bbox_below
                 if mm_per_unit > 0:
-                    entry["gap_mm"] = round(gap * mm_per_unit, 2)
                     entry["baseline_gap_mm"] = round(bl_gap * mm_per_unit, 2)
+                    entry["cap_height_mm"] = round(para_cap * mm_per_unit, 2)
+                    entry["cap_height_pt"] = round(
+                        para_cap * mm_per_unit / 0.3528, 1)
+                    entry["gap_mm"] = round(top_gap * mm_per_unit, 2)
                     entry["avg_line_height_mm"] = round(avg_h * mm_per_unit, 2)
-                    entry["avg_line_height_pt"] = round(avg_h * mm_per_unit / 0.3528, 1)
+                    entry["avg_line_height_pt"] = round(
+                        avg_h * mm_per_unit / 0.3528, 1)
                 violations.append(entry)
 
     return violations
@@ -681,15 +1358,90 @@ FONT_CATEGORIES = {
     "Courier New": "monospace", "Consolas": "monospace",
 }
 
-# Minimum confidence to consider a font detection reliable
+# Minimum confidence to consider a font detection reliable (category check)
 MIN_FONT_CONFIDENCE = 0.4
 # Minimum characters for a font detection to count as meaningful
 MIN_FONT_CHARS = 2
+# Family clustering uses a stricter threshold because similarFontFamily is
+# noisier than the category suffix.
+MIN_FAMILY_CONFIDENCE = 0.6
+# Minimum weighted-share of the dominant family cluster for the artwork to
+# be considered "single family". Below this we emit a wrong_family violation.
+SINGLE_FAMILY_THRESHOLD_PCT = 80.0
+
+# Equivalence groups: visually-interchangeable fonts that DI may swap between.
+# Each font name (lower-case, no weight/style suffix) maps to a canonical
+# cluster label. Fonts not listed map to themselves.
+FAMILY_CLUSTERS = {
+    # Neo-grotesque sans
+    "arial": "arial-like",
+    "helvetica": "arial-like",
+    "helvetica neue": "arial-like",
+    "liberation sans": "arial-like",
+    "nimbus sans": "arial-like",
+    "swiss": "arial-like",
+    # Humanist sans
+    "verdana": "verdana-like",
+    "tahoma": "verdana-like",
+    "geneva": "verdana-like",
+    # Microsoft UI sans
+    "segoe ui": "segoe-like",
+    "calibri": "segoe-like",
+    # Transitional serif
+    "times new roman": "times-like",
+    "times": "times-like",
+    "liberation serif": "times-like",
+    "nimbus roman": "times-like",
+    # Old-style serif
+    "georgia": "georgia-like",
+    "palatino": "georgia-like",
+    "book antiqua": "georgia-like",
+    # Slab / typewriter mono
+    "courier new": "courier-like",
+    "courier": "courier-like",
+    "consolas": "courier-like",
+    "lucida console": "courier-like",
+}
+
+# Style/weight suffixes to strip when normalising a primary font name
+_FONT_STYLE_SUFFIXES = (
+    " bold", " italic", " oblique", " light", " medium", " regular",
+    " black", " heavy", " thin", " semibold", " demibold", " extrabold",
+    " condensed", " narrow", " mt", " ms",
+)
+
+
+def _normalise_font_name(name: str | None) -> str:
+    """Lower-case and strip common weight/style suffixes from a font name."""
+    if not name:
+        return ""
+    n = name.strip().lower()
+    changed = True
+    while changed:
+        changed = False
+        for suf in _FONT_STYLE_SUFFIXES:
+            if n.endswith(suf):
+                n = n[: -len(suf)].strip()
+                changed = True
+    return n
+
+
+def _get_family_cluster(primary_font: str | None) -> str:
+    """Return the cluster label for a primary font name (or the name itself)."""
+    norm = _normalise_font_name(primary_font)
+    if not norm:
+        return "unknown"
+    return FAMILY_CLUSTERS.get(norm, norm)
 
 
 def _is_symbol_text(text: str) -> bool:
     """Return True if the text contains no actual letters (only symbols, digits, punctuation)."""
     return not any(ch.isalpha() for ch in text)
+
+
+# CSS generic family keywords that DI appends as the last token of
+# similarFontFamily (e.g. "Bookman Old Style, serif").
+GENERIC_FAMILIES = {"serif", "sans-serif", "monospace", "cursive", "fantasy"}
 
 
 def _get_primary_font(font_family_str: str) -> str | None:
@@ -699,11 +1451,23 @@ def _get_primary_font(font_family_str: str) -> str | None:
     return font_family_str.split(",")[0].strip()
 
 
-def _get_font_category(primary_font: str | None) -> str:
-    """Map a font name to a broad category (sans-serif / serif / monospace)."""
-    if not primary_font:
+def _get_font_category(font_family_str: str | None) -> str:
+    """Map a DI similarFontFamily value to a broad category.
+
+    Prefers the CSS generic family suffix that DI emits as the last token
+    (e.g. ``"Bookman Old Style, serif"`` -> ``"serif"``). Falls back to the
+    hard-coded FONT_CATEGORIES table only when no generic suffix is present.
+    """
+    if not font_family_str:
         return "unknown"
-    return FONT_CATEGORIES.get(primary_font, "unknown")
+    tokens = [t.strip() for t in font_family_str.split(",") if t.strip()]
+    if not tokens:
+        return "unknown"
+    suffix = tokens[-1].lower()
+    if suffix in GENERIC_FAMILIES:
+        return suffix
+    # Fallback: look up the primary (first) font name
+    return FONT_CATEGORIES.get(tokens[0], "unknown")
 
 
 def check_single_font(styles: list, content: str,
@@ -723,6 +1487,10 @@ def check_single_font(styles: list, content: str,
     # category -> {weighted_chars, raw_chars, primary_fonts: {font: weighted},
     #              snippets: [...]}
     category_evidence: dict[str, dict] = {}
+    # cluster_label -> {weighted_chars, raw_chars, primary_fonts: {font: w},
+    #                   snippets: [...]}
+    family_clusters: dict[str, dict] = {}
+    region_ranges = _in_region_offset_ranges(lines, region) if region else None
 
     for style in styles:
         family = getattr(style, "similar_font_family", None)
@@ -733,7 +1501,9 @@ def check_single_font(styles: list, content: str,
 
         spans = style.spans or []
         for span in spans:
-            if region and lines and not span_in_region(span, content, lines, region):
+            # Filter by content offset against the in-region line spans
+            # (text-based matching would leak duplicated short strings).
+            if region_ranges is not None and not _span_overlaps_ranges(span, region_ranges):
                 continue
 
             char_count = span.length
@@ -744,7 +1514,7 @@ def check_single_font(styles: list, content: str,
                 if _is_symbol_text(snippet):
                     continue
                 primary = _get_primary_font(family)
-                cat = _get_font_category(primary)
+                cat = _get_font_category(family)
                 weighted = confidence * char_count
 
                 if cat not in category_evidence:
@@ -764,7 +1534,7 @@ def check_single_font(styles: list, content: str,
                 if font_key not in ev["font_snippets"]:
                     ev["font_snippets"][font_key] = []
                 if len(ev["font_snippets"][font_key]) < 3:
-                    poly, line_text = _find_span_line(span, content, lines, region)
+                    poly, line_text = _find_line_for_offset(span.offset, lines)
                     bbox = _polygon_bbox(poly)
                     ev["font_snippets"][font_key].append({
                         "text": snippet,
@@ -774,6 +1544,35 @@ def check_single_font(styles: list, content: str,
                         "confidence": round(confidence, 2),
                         "chars": char_count,
                     })
+
+                # ---- Family clustering (stricter confidence threshold) ----
+                if confidence >= MIN_FAMILY_CONFIDENCE and primary:
+                    cluster = _get_family_cluster(primary)
+                    if cluster not in family_clusters:
+                        family_clusters[cluster] = {
+                            "weighted_chars": 0.0,
+                            "raw_chars": 0,
+                            "primary_fonts": {},
+                            "snippets": [],
+                        }
+                    fc = family_clusters[cluster]
+                    fc["weighted_chars"] += weighted
+                    fc["raw_chars"] += char_count
+                    fc["primary_fonts"][primary] = (
+                        fc["primary_fonts"].get(primary, 0.0) + weighted
+                    )
+                    if len(fc["snippets"]) < 5:
+                        poly, line_text = _find_line_for_offset(
+                            span.offset, lines)
+                        bbox = _polygon_bbox(poly)
+                        fc["snippets"].append({
+                            "text": snippet,
+                            "font": primary,
+                            "bbox": bbox,
+                            "line": (line_text or "")[:120],
+                            "confidence": round(confidence, 2),
+                            "chars": char_count,
+                        })
 
     # ---- Determine dominant category ----
     if not category_evidence:
@@ -857,6 +1656,62 @@ def check_single_font(styles: list, content: str,
             "weighted_pct": round(dominant_pct, 1),
         })
 
+    # ---- Family-cluster analysis (cross-category) ----
+    family_total = sum(c["weighted_chars"] for c in family_clusters.values())
+    sorted_clusters = sorted(family_clusters.items(),
+                             key=lambda x: x[1]["weighted_chars"], reverse=True)
+    family_breakdown = []
+    for cluster, fc in sorted_clusters:
+        pct = fc["weighted_chars"] / family_total * 100 if family_total > 0 else 0
+        top_font = max(fc["primary_fonts"].items(),
+                       key=lambda x: x[1])[0] if fc["primary_fonts"] else cluster
+        family_breakdown.append({
+            "cluster": cluster,
+            "weighted_pct": round(pct, 1),
+            "raw_chars": fc["raw_chars"],
+            "top_primary_font": top_font,
+            "primary_fonts": list(fc["primary_fonts"].keys()),
+            "examples": fc["snippets"],
+        })
+
+    if sorted_clusters:
+        dominant_cluster, dominant_fc = sorted_clusters[0]
+        family_dominant_pct = (dominant_fc["weighted_chars"] / family_total * 100
+                               if family_total > 0 else 0)
+        family_top_font = max(dominant_fc["primary_fonts"].items(),
+                              key=lambda x: x[1])[0] if dominant_fc["primary_fonts"] else dominant_cluster
+    else:
+        dominant_cluster = "unknown"
+        family_dominant_pct = 0.0
+        family_top_font = None
+
+    # Emit a wrong_family violation when no single cluster dominates.
+    if (sorted_clusters
+            and family_dominant_pct < SINGLE_FAMILY_THRESHOLD_PCT
+            and len(sorted_clusters) > 1):
+        other_clusters = []
+        for cluster, fc in sorted_clusters[1:]:
+            pct = fc["weighted_chars"] / family_total * 100 if family_total > 0 else 0
+            if pct < 1.0:
+                continue
+            top_font = max(fc["primary_fonts"].items(),
+                           key=lambda x: x[1])[0] if fc["primary_fonts"] else cluster
+            other_clusters.append({
+                "cluster": cluster,
+                "weighted_pct": round(pct, 1),
+                "top_primary_font": top_font,
+                "examples": fc["snippets"][:3],
+            })
+        if other_clusters:
+            violations.append({
+                "type": "wrong_family",
+                "dominant_cluster": dominant_cluster,
+                "dominant_top_primary_font": family_top_font,
+                "dominant_weighted_pct": round(family_dominant_pct, 1),
+                "threshold_pct": SINGLE_FAMILY_THRESHOLD_PCT,
+                "other_clusters": other_clusters,
+            })
+
     return {
         "passed": len(violations) == 0,
         "required_category": required_category,
@@ -865,22 +1720,191 @@ def check_single_font(styles: list, content: str,
         "dominant_confidence_pct": round(dominant_pct, 1),
         "total_chars_analysed": sum(e["raw_chars"] for e in category_evidence.values()),
         "category_breakdown": category_breakdown,
+        "family_dominant_cluster": dominant_cluster,
+        "family_dominant_top_primary_font": family_top_font,
+        "family_dominant_pct": round(family_dominant_pct, 1),
+        "family_threshold_pct": SINGLE_FAMILY_THRESHOLD_PCT,
+        "family_breakdown": family_breakdown,
         "violations": violations,
         "violation_count": len(violations),
     }
 
 
 # ---------------------------------------------------------------------------
+# Check 5 – Minimum CLP label area (per package capacity)
+# ---------------------------------------------------------------------------
+
+# Capacity literal: e.g. "750 ml", "1L", "1,5 L", "5 liters", "50 cl", "2 dl".
+# Decimal separator may be "." or ",". Unit is required.
+_CAPACITY_RE = re.compile(
+    r'(?<![\w.,])(\d{1,5})(?:[.,](\d{1,3}))?\s*'
+    r'(ml|cl|dl|l|liters?|litres?)\b',
+    re.IGNORECASE,
+)
+
+# CLP Annex I §1.2.1.4 minimum label-size table.
+# Each entry: (max_capacity_l, min_w_mm, min_h_mm, is_hard_requirement, label).
+# is_hard_requirement=False ⇒ "if possible, at least…" (warning).
+_CLP_LABEL_BRACKETS = [
+    (0.5,    52,  74, False, "≤ 0.5 L"),
+    (3.0,    52,  74, False, "> 0.5 – 3 L"),
+    (50.0,   74, 105, True,  "> 3 – 50 L"),
+    (500.0, 105, 148, True,  "> 50 – 500 L"),
+    (float("inf"), 148, 210, True, "> 500 L"),
+]
+
+
+def extract_capacity_liters(pages: list) -> tuple[float, str] | None:
+    """Scan OCR lines for a package capacity (ml/cl/dl/l) and return
+    ``(liters, source_text)`` for the most likely pack volume.
+
+    Returns None when no capacity-shaped token is found.
+
+    Heuristics, in priority order:
+      1. Standalone tokens (whole line is just the value, e.g. ``"4L"``)
+         beat tokens embedded in sentences (which are typically dosage
+         ratios like ``"5ml/5L vody"``).
+      2. Among standalone matches, the one printed in the LARGEST text
+         wins, because the pack's nominal volume is the dominant
+         capacity claim on the label. Polygon height (in native page
+         units) is used as the proxy for text size.
+      3. Among embedded matches (fallback when no standalone exists),
+         the largest numeric value wins.
+    """
+    unit_to_l = {
+        "ml": 0.001, "cl": 0.01, "dl": 0.1,
+        "l": 1.0, "liter": 1.0, "liters": 1.0, "litre": 1.0, "litres": 1.0,
+    }
+    # standalone: (text_height, liters, source) — sorted by height desc
+    best_standalone: tuple[float, float, str] | None = None
+    best_embedded: tuple[float, str] | None = None
+
+    for page in pages:
+        for line in (page.lines or []):
+            text = line.content or ""
+            stripped = text.strip()
+            poly = line.polygon
+            line_h = polygon_height(poly) if (poly and len(poly) >= 8) else 0.0
+            for m in _CAPACITY_RE.finditer(text):
+                whole, frac, unit = m.group(1), m.group(2), m.group(3).lower()
+                num = float(f"{whole}.{frac}") if frac else float(whole)
+                liters = num * unit_to_l[unit]
+                if not (0.01 <= liters <= 10000):
+                    continue
+                is_standalone = stripped.lower().replace(" ", "") == \
+                    m.group(0).lower().replace(" ", "")
+                if is_standalone:
+                    if best_standalone is None or line_h > best_standalone[0]:
+                        best_standalone = (line_h, liters, m.group(0))
+                else:
+                    if best_embedded is None or liters > best_embedded[0]:
+                        best_embedded = (liters, m.group(0))
+
+    if best_standalone is not None:
+        return best_standalone[1], best_standalone[2]
+    return best_embedded
+
+
+def min_label_dims_mm(capacity_l: float) -> tuple[int, int, bool, str]:
+    """Return (min_w_mm, min_h_mm, is_hard_requirement, bracket_label)."""
+    for max_cap, w, h, hard, label in _CLP_LABEL_BRACKETS:
+        if capacity_l <= max_cap:
+            return w, h, hard, label
+    # Unreachable (last bracket is +inf), but keep mypy happy.
+    return 148, 210, True, "> 500 L"
+
+
+def _region_dims_native(region: tuple, region_corners) -> tuple[float, float]:
+    """Return (width, height) of the CLP block in native page units.
+
+    Prefers rotated-rect edge lengths from *region_corners* (TL, TR, BR,
+    BL) so that a sideways-printed CLP block is measured along its true
+    text axes. Falls back to the axis-aligned bbox when corners are
+    missing.
+    """
+    if region_corners and len(region_corners) == 4:
+        (x0, y0), (x1, y1), (x2, y2), _ = region_corners
+        w = math.hypot(x1 - x0, y1 - y0)  # TL→TR
+        h = math.hypot(x2 - x1, y2 - y1)  # TR→BR
+        if w > 0 and h > 0:
+            return w, h
+    return region[2] - region[0], region[3] - region[1]
+
+
+def check_clp_label_area(
+    region: tuple | None,
+    region_corners,
+    is_pdf: bool,
+    px_per_mm: float,
+    mm_per_inch: float,
+    capacity_l: float | None,
+    capacity_source: str | None,
+) -> dict:
+    """Verify the CLP block area meets the CLP/GHS minimum-label-size table."""
+    result: dict = {
+        "passed": False,
+        "capacity_l": capacity_l,
+        "capacity_source": capacity_source,
+        "capacity_assumed": False,
+    }
+
+    if region is None:
+        result["error"] = "CLP block not detected — cannot measure area."
+        return result
+
+    w_native, h_native = _region_dims_native(region, region_corners)
+
+    if is_pdf:
+        w_mm = w_native * mm_per_inch
+        h_mm = h_native * mm_per_inch
+    elif px_per_mm > 0:
+        w_mm = w_native / px_per_mm
+        h_mm = h_native / px_per_mm
+    else:
+        result["error"] = "No mm calibration available — cannot measure area."
+        return result
+
+    area_mm2 = w_mm * h_mm
+
+    # Default to strictest bracket when capacity is unknown.
+    if capacity_l is None:
+        capacity_for_lookup = 3.0
+        result["capacity_assumed"] = True
+    else:
+        capacity_for_lookup = capacity_l
+
+    min_w, min_h, hard, bracket_label = min_label_dims_mm(capacity_for_lookup)
+    required_area = float(min_w * min_h)
+
+    passed_area = area_mm2 >= required_area
+    # When the requirement is a "soft" bracket (≤ 3 L), a shortfall is a
+    # warning rather than a fail.
+    result.update({
+        "passed": bool(passed_area or not hard),
+        "warning": bool(not passed_area and not hard),
+        "hard_requirement": hard,
+        "width_mm": round(w_mm, 1),
+        "height_mm": round(h_mm, 1),
+        "area_mm2": round(area_mm2, 1),
+        "required_width_mm": min_w,
+        "required_height_mm": min_h,
+        "required_area_mm2": round(required_area, 1),
+        "bracket_label": bracket_label,
+    })
+    return result
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
-def analyse_artwork(image_path: str):
+def analyse_artwork(image_path: str, capacity_l_override: float | None = None):
     load_dotenv()
     endpoint = os.environ.get("AZURE_DI_ENDPOINT")
     key = os.environ.get("AZURE_DI_KEY")
 
-    if not endpoint or not key:
-        print("ERROR: Set AZURE_DI_ENDPOINT and AZURE_DI_KEY environment variables.")
+    if not endpoint:
+        print("ERROR: Set AZURE_DI_ENDPOINT (and either AZURE_DI_KEY or sign in via `az login`).")
         sys.exit(1)
 
     image_path = Path(image_path)
@@ -900,7 +1924,7 @@ def analyse_artwork(image_path: str):
     if not is_pdf:
         px_per_mm = calibrate_from_arrows(str(image_path))
 
-    client = DocumentIntelligenceClient(endpoint=endpoint, credential=AzureKeyCredential(key))
+    client = DocumentIntelligenceClient(endpoint=endpoint, credential=get_di_credential())
 
     with open(image_path, "rb") as f:
         poller = client.begin_analyze_document(
@@ -919,34 +1943,84 @@ def analyse_artwork(image_path: str):
     # ---- Scanned PDF: calibrate from dimension arrows ----
     mm_per_inch_actual = 25.4
     is_scanned = False
+    artwork_bbox_pixels = None  # (x_min, y_min, x_max, y_max) in render pixels
+    rendered_path = None
     if is_pdf:
         is_scanned = _is_scanned_pdf(str(image_path))
+        # Render once and reuse for both calibration and artwork-bbox detection.
+        rendered_path = _render_pdf_page(str(image_path))
         if is_scanned:
-            # Use OCR-detected dimension values for calibration reference
             all_dims_raw = extract_dimensions(pages)
             h_raw = [d for d in all_dims_raw if d["direction"] == "horizontal"]
             v_raw = [d for d in all_dims_raw if d["direction"] == "vertical"]
             h_cal = max((d["value_mm"] for d in h_raw), default=160)
             v_cal = max((d["value_mm"] for d in v_raw), default=230)
-            rendered_path = _render_pdf_page(str(image_path))
-            try:
-                rendered_scale = calibrate_from_arrows(
-                    rendered_path, h_mm=h_cal, v_mm=v_cal)
-                if rendered_scale > 0:
-                    mm_per_inch_actual = _RENDER_DPI / rendered_scale
-            finally:
-                os.unlink(rendered_path)
+            rendered_scale = calibrate_from_arrows(
+                rendered_path, h_mm=h_cal, v_mm=v_cal)
+            if rendered_scale > 0:
+                mm_per_inch_actual = _RENDER_DPI / rendered_scale
 
     # ---- Detect the CLP/GHS regulatory text block ----
-    region = find_clp_block(pages)
+    region, region_corners = find_clp_block(pages)
     all_lines = []
     for pg in pages:
         all_lines.extend(pg.lines or [])
 
-    # ---- Extract artwork dimensions (backside only when CLP found) ----
+    # ---- Artwork bbox (back panel — bracketing the CLP block) ----
+    clp_region_px = None
+    if region is not None:
+        if is_pdf:
+            clp_region_px = (
+                region[0] * _RENDER_DPI,
+                region[1] * _RENDER_DPI,
+                region[2] * _RENDER_DPI,
+                region[3] * _RENDER_DPI,
+            )
+        else:
+            clp_region_px = region
+    if is_pdf:
+        artwork_bbox_pixels = detect_artwork_bbox_pixels(
+            rendered_path, clp_region_px=clp_region_px)
+    else:
+        artwork_bbox_pixels = detect_artwork_bbox_pixels(
+            str(image_path), clp_region_px=clp_region_px)
+
+    # ---- Extract artwork dimensions ----
+    # First try the back-side (CLP-side) only. If no arrows are present
+    # there (common: the proof shows arrows only on the front face), fall
+    # back to ALL detected dimensions on the page — the back side has
+    # the same physical size as the front, so those values still apply.
     detected_dims = extract_dimensions(pages, clp_region=region)
+    if not detected_dims:
+        detected_dims = extract_dimensions(pages, clp_region=None)
     h_dims = [d for d in detected_dims if d["direction"] == "horizontal"]
     v_dims = [d for d in detected_dims if d["direction"] == "vertical"]
+
+    # ---- Fallback artwork bbox.
+    # When pixel-based arrow detection fails, derive the back panel
+    # rectangle from the detected dimension arrows. The arrows are
+    # usually drawn on the FRONT face; the back face has the same
+    # physical size, so we:
+    #   1. Take the largest horizontal arrow value as panel WIDTH (mm)
+    #      and the largest vertical arrow value as panel HEIGHT (mm).
+    #   2. Locate the FRONT panel from the arrow LABEL positions:
+    #        - horizontal label sits above the arrow → its cx ≈ panel
+    #          center X; the panel top is just below the label.
+    #        - vertical label sits left of the arrow → its cy ≈ panel
+    #          center Y; the panel left is just right of the label.
+    #   3. Mirror that rectangle across the page's vertical centerline
+    #      to the side that contains the CLP block — that is the back
+    #      panel. ----
+    if artwork_bbox_pixels is None and region is not None and is_pdf:
+        artwork_bbox_pixels = artwork_bbox_from_dimensions(
+            rendered_path, region, detected_dims, pages)
+
+    # Clean up the rendered page now that all pixel scans are done.
+    if rendered_path is not None and os.path.exists(rendered_path):
+        try:
+            os.unlink(rendered_path)
+        except OSError:
+            pass
 
     print("=" * 60)
     print("ARTWORK DIMENSIONS (backside)")
@@ -1008,23 +2082,34 @@ def analyse_artwork(image_path: str):
     spacing_violations = check_line_spacing(pages, region, px_per_mm, units=line_units,
                                             mm_per_inch=mm_per_inch_actual)
     if spacing_violations:
-        print(f"  FAIL – {len(spacing_violations)} violation(s) found:\n")
-        for v in spacing_violations:
+        tight = [v for v in spacing_violations if v.get("type") == "tight_leading"]
+        small = [v for v in spacing_violations if v.get("type") == "font_too_small"]
+        print(f"  FAIL – {len(spacing_violations)} violation(s) found "
+              f"({len(tight)} tight leading, {len(small)} font too small):\n")
+        for v in tight:
             size_info = ""
-            if "avg_line_height_mm" in v:
-                size_info = (f"  font≈{v['avg_line_height_mm']}mm "
-                             f"({v['avg_line_height_pt']}pt), "
-                             f"gap={v['gap_mm']}mm")
-            print(f"  • Page {v['page']}: spacing ratio = {v['spacing_ratio']} "
+            if "cap_height_mm" in v:
+                size_info = (f"  cap≈{v['cap_height_mm']}mm "
+                             f"({v['cap_height_pt']}pt), "
+                             f"baseline gap={v.get('baseline_gap_mm', '?')}mm")
+            print(f"  • Page {v['page']}: baseline ratio = {v['baseline_ratio']} "
                   f"(need >= {v['required_ratio']}){size_info}")
-            bl_info = f"baseline ratio = {v['baseline_ratio']}"
-            if "baseline_gap_mm" in v:
-                bl_info += f" (gap={v['baseline_gap_mm']}mm)"
-            print(f"    baseline-to-baseline: {bl_info}")
+            print(f"    legacy top-to-top ratio = {v['spacing_ratio']}")
             print(f"    line above: \"{v['line_above']}\"")
             print(f"    line below: \"{v['line_below']}\"")
+        for v in small:
+            cap_mm = v.get("cap_height_mm", "?")
+            cap_pt = v.get("cap_height_pt", "?")
+            req = v.get("required_cap_height_mm", CLP_MIN_CAP_HEIGHT_MM)
+            print(f"  • Page {v['page']}: cap-height = {cap_mm}mm ({cap_pt}pt) "
+                  f"– below CLP minimum {req}mm")
+            print(f"    paragraph ({v['line_count']} line(s)) starts: "
+                  f"\"{v['first_line']}\"")
+            if v['line_count'] > 1:
+                print(f"    paragraph ends:   \"{v['last_line']}\"")
     else:
-        print("  PASS – All consecutive lines meet the 120% spacing requirement.\n")
+        print("  PASS – All paragraphs meet the 120% leading rule "
+              f"and >= {CLP_MIN_CAP_HEIGHT_MM}mm cap-height.\n")
 
     # ---- Check 3: Single font family ----
     print()
@@ -1096,6 +2181,53 @@ def analyse_artwork(image_path: str):
         print("  PASS – No serif fonts detected.")
     print()
 
+    # ---- Check 5: CLP label minimum area ----
+    print()
+    print("=" * 60)
+    print("CHECK 5: CLP label minimum area")
+    print("=" * 60)
+    auto_capacity = extract_capacity_liters(pages)
+    if capacity_l_override is not None:
+        capacity_l = capacity_l_override
+        capacity_source = f"user override ({capacity_l_override} L)"
+    elif auto_capacity is not None:
+        capacity_l, src = auto_capacity
+        capacity_source = f"auto-detected from \"{src}\""
+    else:
+        capacity_l = None
+        capacity_source = None
+
+    area_result = check_clp_label_area(
+        region, region_corners, is_pdf, px_per_mm,
+        mm_per_inch_actual, capacity_l, capacity_source,
+    )
+    check5_passed = area_result.get("passed", False)
+    if "error" in area_result:
+        print(f"  FAIL – {area_result['error']}")
+    else:
+        cap_str = (f"{area_result['capacity_l']} L"
+                   if area_result['capacity_l'] is not None else "unknown")
+        if area_result.get("capacity_assumed"):
+            cap_str += " (assumed: ≤ 3 L bracket)"
+        print(f"  Capacity:        {cap_str}")
+        if capacity_source:
+            print(f"  Source:          {capacity_source}")
+        print(f"  Bracket:         {area_result['bracket_label']}")
+        print(f"  Required:        ≥ {area_result['required_width_mm']}"
+              f" × {area_result['required_height_mm']} mm "
+              f"({area_result['required_area_mm2']:.0f} mm²)")
+        print(f"  Measured:        {area_result['width_mm']}"
+              f" × {area_result['height_mm']} mm "
+              f"({area_result['area_mm2']:.0f} mm²)")
+        if check5_passed and not area_result.get("warning"):
+            print("  PASS – CLP block area meets the minimum.")
+        elif area_result.get("warning"):
+            print("  WARN – Below soft minimum (\"if possible, at least\")."
+                  " Pass per CLP wording but please review.")
+        else:
+            print("  FAIL – CLP block area below the required minimum.")
+    print()
+
     # ---- Summary ----
     print("=" * 60)
     print("SUMMARY")
@@ -1105,6 +2237,7 @@ def analyse_artwork(image_path: str):
         "Line spacing >= 120%": len(spacing_violations) == 0,
         "Single font family": check3_passed,
         "No serif fonts": check4_passed,
+        "CLP label area": check5_passed,
     }
     all_pass = all(checks.values())
     for name, passed in checks.items():
@@ -1120,7 +2253,12 @@ def analyse_artwork(image_path: str):
     # ---- Write JSON report ----
     dimensions_info = {
         "detected": [
-            {"value_mm": d["value_mm"], "direction": d["direction"], "text": d["text"]}
+            {
+                "value_mm": d["value_mm"],
+                "direction": d["direction"],
+                "text": d["text"],
+                "bbox": d.get("bbox"),
+            }
             for d in detected_dims
         ],
     }
@@ -1133,11 +2271,14 @@ def analyse_artwork(image_path: str):
 
     region_info = None
     if region:
+        # Coordinates are in the page's native unit (inches for PDFs,
+        # pixels for raster images). Keep enough precision for the
+        # frontend to draw an accurate overlay (sub-pixel/sub-mm).
         region_info = {
-            "x_min": round(region[0]),
-            "y_min": round(region[1]),
-            "x_max": round(region[2]),
-            "y_max": round(region[3]),
+            "x_min": round(region[0], 3),
+            "y_min": round(region[1], 3),
+            "x_max": round(region[2], 3),
+            "y_max": round(region[3], 3),
             "description": "CLP/GHS regulatory safety text block",
         }
         if not is_pdf and px_per_mm > 0:
@@ -1146,10 +2287,48 @@ def analyse_artwork(image_path: str):
         elif is_pdf:
             region_info["width_mm"] = round((region[2] - region[0]) * mm_per_inch_actual, 1)
             region_info["height_mm"] = round((region[3] - region[1]) * mm_per_inch_actual, 1)
+        if region_corners:
+            region_info["corners"] = [
+                [round(x, 3), round(y, 3)] for (x, y) in region_corners
+            ]
+
+    page0 = pages[0] if pages else None
+    page_info = None
+    if page0 is not None:
+        page_info = {
+            "width": page0.width,
+            "height": page0.height,
+            "unit": getattr(page0, "unit", None) or "pixel",
+        }
+
+    # ---- Convert artwork bbox (pixels) into page coordinate space ----
+    artwork_bbox_info = None
+    if artwork_bbox_pixels is not None:
+        x0, y0, x1, y1 = artwork_bbox_pixels
+        if is_pdf:
+            # Bbox came from the rendered PDF — convert pixel → inch.
+            scale = 1.0 / _RENDER_DPI
+        else:
+            scale = 1.0  # already in source pixels = page coords
+        artwork_bbox_info = {
+            "x_min": round(x0 * scale, 3),
+            "y_min": round(y0 * scale, 3),
+            "x_max": round(x1 * scale, 3),
+            "y_max": round(y1 * scale, 3),
+            "description": "Full artwork (bounded by dimension arrows)",
+        }
+        if is_pdf:
+            artwork_bbox_info["width_mm"] = round((x1 - x0) * scale * mm_per_inch_actual, 1)
+            artwork_bbox_info["height_mm"] = round((y1 - y0) * scale * mm_per_inch_actual, 1)
+        elif px_per_mm > 0:
+            artwork_bbox_info["width_mm"] = round((x1 - x0) / px_per_mm, 1)
+            artwork_bbox_info["height_mm"] = round((y1 - y0) / px_per_mm, 1)
 
     report = {
         "file": str(image_path),
+        "page": page_info,
         "dimensions": dimensions_info,
+        "artwork_bbox": artwork_bbox_info,
         "region_of_interest": region_info,
         "checks": {
             "black_on_white": {
@@ -1177,6 +2356,7 @@ def analyse_artwork(image_path: str):
                 "violation_count": len(serif_entries),
                 "violations": serif_entries,
             },
+            "clp_label_area": area_result,
         },
         "all_passed": all_pass,
     }
@@ -1190,4 +2370,5 @@ def analyse_artwork(image_path: str):
 
 if __name__ == "__main__":
     target = sys.argv[1] if len(sys.argv) > 1 else "artwork-images/perwoll.png"
-    analyse_artwork(target)
+    cap_override = float(sys.argv[2]) if len(sys.argv) > 2 else None
+    analyse_artwork(target, capacity_l_override=cap_override)

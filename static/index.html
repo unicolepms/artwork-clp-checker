@@ -103,6 +103,20 @@
     margin: .5rem 0; background: var(--border);
   }
   .font-bar-segment { height: 100%; }
+
+  /* Artwork preview with overlay */
+  .preview-wrap {
+    position: relative; display: inline-block; max-width: 100%;
+    border: 1px solid var(--border); border-radius: 6px; overflow: hidden;
+    background: #fff;
+  }
+  .preview-wrap img { display: block; max-width: 100%; height: auto; }
+  .preview-wrap svg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .legend { display: flex; gap: 1rem; font-size: .8rem; margin-top: .5rem; color: var(--muted); }
+  .legend .sw { display: inline-block; width: 14px; height: 10px; border: 2px solid; vertical-align: middle; margin-right: 4px; background: transparent; }
 </style>
 </head>
 <body>
@@ -113,6 +127,21 @@
   <div class="icon">&#128194;</div>
   <p><strong>Drop a PDF or image</strong> here, or click to choose a file</p>
   <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.tiff,.bmp" />
+</div>
+
+<div style="margin: -.75rem 0 1.5rem; display:flex; align-items:center; gap:.5rem; font-size:.9rem; color: var(--muted); flex-wrap:wrap;">
+  <label for="capacityInput">Package capacity (L):</label>
+  <input type="number" id="capacityInput" min="0" step="0.01" placeholder="auto-detect"
+    style="width: 130px; padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 6px; font-size: .9rem;" />
+  <span style="font-size:.8rem">Used to pick the CLP minimum-label-size bracket. Leave blank to auto-detect from the artwork.</span>
+  <span style="flex-basis:100%; height:0"></span>
+  <label for="engineSelect">Engine:</label>
+  <select id="engineSelect"
+    style="padding: .35rem .5rem; border: 1px solid var(--border); border-radius: 6px; font-size: .9rem;">
+    <option value="hybrid" selected>Hybrid — Content Understanding + DI (default)</option>
+    <option value="di">Document Intelligence</option>
+  </select>
+  <span style="font-size:.8rem">Hybrid uses CU for CLP-region detection and falls back to DI on failure.</span>
 </div>
 
 <div class="spinner" id="spinner">
@@ -142,9 +171,16 @@ async function upload(file) {
 
   const fd = new FormData();
   fd.append('file', file);
+  const capInput = document.getElementById('capacityInput');
+  const capRaw = capInput && capInput.value ? capInput.value.trim() : '';
+  if (capRaw) fd.append('capacity_l', capRaw);
+
+  const engineSel = document.getElementById('engineSelect');
+  const engine = engineSel ? engineSel.value : 'hybrid';
+  const url = `/analyse?engine=${encodeURIComponent(engine)}`;
 
   try {
-    const resp = await fetch('/analyse', { method: 'POST', body: fd });
+    const resp = await fetch(url, { method: 'POST', body: fd });
     const data = await resp.json();
     spinner.classList.remove('show');
     if (data.error) { results.innerHTML = `<p class="error-msg">${esc(data.error)}</p>`; }
@@ -182,6 +218,26 @@ function render(r) {
     <h2>${esc(r.file)} <span class="badge ${overall?'pass':'fail'}">${overall?'ALL PASSED':'CHECKS FAILED'}</span></h2>
   </div>`;
 
+  // ── Engine banner (hybrid pipeline) ──
+  if (r.engine_used) {
+    const isHybrid = r.engine_used === 'hybrid';
+    const tone = isHybrid ? '#0a7a2f' : '#7a5a00';
+    const bg   = isHybrid ? '#e7f7ec' : '#fff8e1';
+    const label = isHybrid
+      ? 'Engine: Hybrid (Content Understanding + Document Intelligence)'
+      : 'Engine: Document Intelligence (hybrid fell back)';
+    let detail = '';
+    if (r.region_source)     detail += ` · region: <strong>${esc(r.region_source)}</strong>`;
+    if (r.dimensions_source) detail += ` · dimensions: <strong>${esc(r.dimensions_source)}</strong>`;
+    if (r.fallback_reason)   detail += ` · reason: <em>${esc(r.fallback_reason)}</em>`;
+    html += `<div class="card" style="background:${bg};color:${tone};border-color:${tone}33">
+      <div><strong>${esc(label)}</strong>${detail}</div>
+    </div>`;
+  }
+
+  // ── Artwork preview with bounding boxes ──
+  html += renderPreview(r);
+
   // ── Dimensions ──
   const dims = r.dimensions?.detected || [];
   if (dims.length) {
@@ -199,6 +255,7 @@ function render(r) {
     line_spacing_120pct: 'Line Spacing ≥ 120%',
     single_font_family: 'Single Font Family',
     no_serif_fonts: 'No Serif Fonts',
+    clp_label_area: 'CLP Label Area',
   };
   html += `<div class="summary">`;
   for (const [key, label] of Object.entries(labels)) {
@@ -209,6 +266,8 @@ function render(r) {
       detail = `${esc(c.top_font)} ${c.top_font_pct}% (threshold: ${c.threshold_pct}%)`;
     } else if (key === 'no_serif_fonts' && c.serif_total_pct != null) {
       detail = `serif ${c.serif_total_pct}% (threshold: &lt;${c.threshold_pct}%)`;
+    } else if (key === 'clp_label_area' && c.area_mm2 != null) {
+      detail = `${c.area_mm2} mm² (need ≥ ${c.required_area_mm2} mm²)`;
     } else {
       const count = c.violation_count ?? (ok ? 0 : '\u2013');
       detail = !ok && typeof count === 'number' ? `${count} violation${count!==1?'s':''}` : '';
@@ -239,16 +298,34 @@ function render(r) {
   html += checkCard('Check 2: Line Spacing ≥ 120%', checks.line_spacing_120pct, () => {
     const v = checks.line_spacing_120pct.violations;
     if (!v.length) return '<p>No violations.</p>';
-    return `<details open><summary>Show ${v.length} violation${v.length>1?'s':''}</summary>` +
-      `<table class="vtable"><tr><th>#</th><th>Top-Top Ratio</th><th>Gap</th><th>Baseline Ratio</th><th>Baseline Gap</th><th>Font Size</th><th>Line Above</th><th>Line Below</th></tr>` +
-      v.map((vi, i) =>
-        `<tr><td>${i+1}</td><td>${vi.spacing_ratio}</td>
-         <td>${vi.gap_mm != null ? vi.gap_mm+'mm' : vi.gap_raw}</td>
-         <td>${vi.baseline_ratio != null ? vi.baseline_ratio : '–'}</td>
-         <td>${vi.baseline_gap_mm != null ? vi.baseline_gap_mm+'mm' : (vi.baseline_gap_raw != null ? vi.baseline_gap_raw : '–')}</td>
-         <td>${vi.avg_line_height_mm != null ? vi.avg_line_height_mm+'mm ('+vi.avg_line_height_pt+'pt)' : vi.avg_line_height_raw}</td>
-         <td>${esc(vi.line_above)}</td><td>${esc(vi.line_below)}</td></tr>`
-      ).join('') + `</table></details>`;
+    const tight = v.filter(x => (x.type || 'tight_leading') === 'tight_leading');
+    const small = v.filter(x => x.type === 'font_too_small');
+    let out = '';
+    if (tight.length) {
+      out += `<details open><summary>Tight leading – ${tight.length} violation${tight.length>1?'s':''}</summary>` +
+        `<table class="vtable"><tr><th>#</th><th>Baseline Ratio</th><th>Baseline Gap</th><th>Cap-Height</th><th>Top-Top Ratio</th><th>Line Above</th><th>Line Below</th></tr>` +
+        tight.map((vi, i) =>
+          `<tr><td>${i+1}</td>
+           <td>${vi.baseline_ratio != null ? vi.baseline_ratio : '–'}</td>
+           <td>${vi.baseline_gap_mm != null ? vi.baseline_gap_mm+'mm' : (vi.baseline_gap_raw != null ? vi.baseline_gap_raw : '–')}</td>
+           <td>${vi.cap_height_mm != null ? vi.cap_height_mm+'mm ('+vi.cap_height_pt+'pt)' : '–'}</td>
+           <td>${vi.spacing_ratio}</td>
+           <td>${esc(vi.line_above)}</td><td>${esc(vi.line_below)}</td></tr>`
+        ).join('') + `</table></details>`;
+    }
+    if (small.length) {
+      out += `<details open><summary>Font too small – ${small.length} paragraph${small.length>1?'s':''}</summary>` +
+        `<table class="vtable"><tr><th>#</th><th>Cap-Height</th><th>Required</th><th>Lines</th><th>First Line</th><th>Last Line</th></tr>` +
+        small.map((vi, i) =>
+          `<tr><td>${i+1}</td>
+           <td>${vi.cap_height_mm}mm (${vi.cap_height_pt}pt)</td>
+           <td>≥ ${vi.required_cap_height_mm}mm</td>
+           <td>${vi.line_count}</td>
+           <td>${esc(vi.first_line || '')}</td>
+           <td>${esc(vi.last_line || '')}</td></tr>`
+        ).join('') + `</table></details>`;
+    }
+    return out;
   });
 
   // ── Check 3: Font family ──
@@ -339,6 +416,30 @@ function render(r) {
     return out;
   });
 
+  // ── Check 5: CLP label minimum area ──
+  html += checkCard('Check 5: CLP Label Area', checks.clp_label_area, () => {
+    const c5 = checks.clp_label_area;
+    if (c5.error) return `<p class="error-msg">${esc(c5.error)}</p>`;
+    const cap = c5.capacity_l != null ? `${c5.capacity_l} L` : 'unknown';
+    const assumed = c5.capacity_assumed ? ' <em>(assumed: ≤ 3 L bracket)</em>' : '';
+    const src = c5.capacity_source ? esc(c5.capacity_source) : '–';
+    const meets = (c5.area_mm2 ?? 0) >= (c5.required_area_mm2 ?? 0);
+    const verdict = c5.warning
+      ? '<span class="badge fail" style="background:#f59e0b">WARN</span> Below soft minimum (CLP wording: "if possible, at least…")'
+      : (meets ? '<strong style="color:var(--pass)">Meets the minimum.</strong>'
+               : '<strong style="color:var(--fail)">Below the required minimum.</strong>');
+    return `<table class="vtable" style="margin-bottom:.5rem">
+      <tr><th>Capacity</th><td>${cap}${assumed}</td></tr>
+      <tr><th>Source</th><td>${src}</td></tr>
+      <tr><th>Bracket</th><td>${esc(c5.bracket_label || '–')}</td></tr>
+      <tr><th>Required</th><td>≥ ${c5.required_width_mm} × ${c5.required_height_mm} mm
+        (${c5.required_area_mm2} mm²)</td></tr>
+      <tr><th>Measured</th><td>${c5.width_mm} × ${c5.height_mm} mm
+        (${c5.area_mm2} mm²)</td></tr>
+      <tr><th>Requirement</th><td>${c5.hard_requirement ? 'Hard ("at least")' : 'Soft ("if possible, at least")'}</td></tr>
+    </table><p>${verdict}</p>`;
+  });
+
   results.innerHTML = html;
 }
 
@@ -348,6 +449,103 @@ function checkCard(title, checkData, contentFn) {
     <h2>${title} <span class="badge ${ok?'pass':'fail'}">${ok?'PASS':'FAIL'}</span></h2>
     ${contentFn()}
   </div>`;
+}
+
+function renderPreview(r) {
+  if (!r.image_data_url || !r.page) return '';
+  const page = r.page;
+  // Convert source coordinates (page.unit) to image pixels.
+  // PDFs are in inches → multiply by image_dpi. Raster images are already in pixels.
+  const scale = (page.unit === 'inch') ? (r.image_dpi || 300) : 1;
+  const imgW = page.width * scale;
+  const imgH = page.height * scale;
+
+  const boxes = [];
+
+  // Artwork bbox (green) — drawn first so other boxes layer on top.
+  const ab = r.artwork_bbox;
+  if (ab) {
+    boxes.push(svgBox(ab.x_min*scale, ab.y_min*scale,
+      (ab.x_max-ab.x_min)*scale, (ab.y_max-ab.y_min)*scale,
+      '#16a34a', 'Artwork', imgW, imgH));
+  }
+
+  // CLP block (blue) — use rotated corners when available, else axis-aligned bbox.
+  const roi = r.region_of_interest;
+  if (roi) {
+    if (roi.corners && roi.corners.length === 4) {
+      const pts = roi.corners.map(([x, y]) => [x*scale, y*scale]);
+      boxes.push(svgPolygon(pts, '#3b82f6', 'CLP block', imgW, imgH));
+    } else {
+      boxes.push(svgBox(roi.x_min*scale, roi.y_min*scale,
+        (roi.x_max-roi.x_min)*scale, (roi.y_max-roi.y_min)*scale,
+        '#3b82f6', 'CLP block', imgW, imgH));
+    }
+  }
+
+  // Each detected dimension (orange)
+  const dims = (r.dimensions && r.dimensions.detected) || [];
+  for (const d of dims) {
+    if (!d.bbox) continue;
+    const b = d.bbox;
+    boxes.push(svgBox(b.x_min*scale, b.y_min*scale,
+      (b.x_max-b.x_min)*scale, (b.y_max-b.y_min)*scale,
+      '#f59e0b', `${d.value_mm} mm`, imgW, imgH));
+  }
+
+  return `<div class="card">
+    <h2>Artwork preview</h2>
+    <div class="preview-wrap">
+      <img src="${r.image_data_url}" alt="artwork" />
+      <svg viewBox="0 0 ${imgW} ${imgH}" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        ${boxes.join('')}
+      </svg>
+    </div>
+    <div class="legend">
+      <span><span class="sw" style="border-color:#16a34a"></span>Artwork (dimension arrows)</span>
+      <span><span class="sw" style="border-color:#3b82f6"></span>CLP block</span>
+      <span><span class="sw" style="border-color:#f59e0b"></span>Dimension annotation</span>
+    </div>
+  </div>`;
+}
+
+function svgBox(x, y, w, h, color, label, imgW, imgH) {
+  // Stroke width scales with image so it stays visible regardless of resolution.
+  const sw = Math.max(2, Math.min(imgW, imgH) * 0.002);
+  const fontSize = Math.max(10, Math.min(imgW, imgH) * 0.012);
+  const padX = fontSize * 0.4, padY = fontSize * 0.25;
+  const labelW = label.length * fontSize * 0.55 + padX * 2;
+  const labelH = fontSize + padY * 2;
+  // Place label above the box; if it would overflow the top, drop inside.
+  let lx = x, ly = y - labelH;
+  if (ly < 0) ly = y;
+  return `
+    <rect x="${x}" y="${y}" width="${w}" height="${h}"
+          fill="none" stroke="${color}" stroke-width="${sw}" />
+    <rect x="${lx}" y="${ly}" width="${labelW}" height="${labelH}" fill="${color}" />
+    <text x="${lx + padX}" y="${ly + fontSize + padY*0.2}"
+          font-family="sans-serif" font-size="${fontSize}" fill="white">${esc(label)}</text>
+  `;
+}
+
+function svgPolygon(pts, color, label, imgW, imgH) {
+  // pts: array of 4 [x, y] in reading order (TL, TR, BR, BL).
+  const sw = Math.max(2, Math.min(imgW, imgH) * 0.002);
+  const fontSize = Math.max(10, Math.min(imgW, imgH) * 0.012);
+  const padX = fontSize * 0.4, padY = fontSize * 0.25;
+  const labelW = label.length * fontSize * 0.55 + padX * 2;
+  const labelH = fontSize + padY * 2;
+  const ptsStr = pts.map(([x, y]) => `${x},${y}`).join(' ');
+  // Place label at the TL corner of the rotated rectangle.
+  const [tlx, tly] = pts[0];
+  let ly = tly - labelH;
+  if (ly < 0) ly = tly;
+  return `
+    <polygon points="${ptsStr}" fill="none" stroke="${color}" stroke-width="${sw}" />
+    <rect x="${tlx}" y="${ly}" width="${labelW}" height="${labelH}" fill="${color}" />
+    <text x="${tlx + padX}" y="${ly + fontSize + padY*0.2}"
+          font-family="sans-serif" font-size="${fontSize}" fill="white">${esc(label)}</text>
+  `;
 }
 </script>
 </body>

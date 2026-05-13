@@ -1,0 +1,1925 @@
+{
+  "file": "artwork-images\\Dixan AT Frescor Sensual_IDH_2701072_2021.pdf",
+  "engine_used": "hybrid",
+  "region_source": "cu",
+  "dimensions_source": "di-heuristic",
+  "cu_semantics": {
+    "start_text": "Dixan Aromaterapia Frescor Sensual. Detergente para ropa. Atención.",
+    "end_text": "En caso de accidente consultar al Servicio Médico de Información Toxicológica, teléfono 915 620 420.",
+    "signal_word": "Atención.",
+    "languages": [
+      "es"
+    ],
+    "h_phrases": [
+      "H318"
+    ],
+    "p_phrases": [
+      "P280",
+      "P305+P351+P338"
+    ],
+    "contact_phone": "915 620 420,900 300 713",
+    "contact_url": "www.tucasaclub.com,www.dixan.es",
+    "manufacturer": "Henkel Ibérica, S.A."
+  },
+  "cu_boundary_info": {
+    "start_matched": true,
+    "start_y": 5.3554,
+    "end_matched": true,
+    "end_y": 7.0167,
+    "boundary_confidence": "high",
+    "bbox_source": "di-synth-from-cu-boundary"
+  },
+  "page": {
+    "width": 14.3472,
+    "height": 12.5417,
+    "unit": "inch"
+  },
+  "dimensions": {
+    "detected": [
+      {
+        "value_mm": 89.0,
+        "direction": "horizontal",
+        "text": "89. mm",
+        "panel": null,
+        "bbox": {
+          "x_min": 11.359,
+          "y_min": 2.215,
+          "x_max": 11.916,
+          "y_max": 2.362
+        }
+      },
+      {
+        "value_mm": 195.0,
+        "direction": "vertical",
+        "text": "195. mm",
+        "panel": null,
+        "bbox": {
+          "x_min": 13.833,
+          "y_min": 6.328,
+          "x_max": 13.991,
+          "y_max": 6.965
+        }
+      }
+    ],
+    "scanned_pdf": true,
+    "calibrated_mm_per_inch": 25.4
+  },
+  "artwork_bbox": null,
+  "region_of_interest": {
+    "x_min": 10.052,
+    "y_min": 5.355,
+    "x_max": 13.991,
+    "y_max": 7.017,
+    "description": "CLP/GHS regulatory safety text block",
+    "corners": [
+      [
+        10.052,
+        5.355
+      ],
+      [
+        13.991,
+        5.355
+      ],
+      [
+        13.991,
+        7.017
+      ],
+      [
+        10.052,
+        7.017
+      ]
+    ],
+    "width_mm": 100.1,
+    "height_mm": 42.2
+  },
+  "checks": {
+    "black_on_white": {
+      "passed": false,
+      "violation_count": 126,
+      "violations": [
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#b97125",
+          "text": "195.",
+          "bbox": {
+            "x_min": 13.833,
+            "y_min": 6.328,
+            "x_max": 13.991,
+            "y_max": 6.965
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7d7db9",
+          "text": "alérgica",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 5.897,
+            "x_max": 13.117,
+            "y_max": 6.005
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7d7db9",
+          "text": "Proseguir",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.402,
+            "x_max": 12.992,
+            "y_max": 6.508
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7d7db9",
+          "text": "agua.",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7d7db9",
+          "text": "tener",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7d7db9",
+          "text": "el",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7d7db9",
+          "text": "de",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7d7db9",
+          "text": "915",
+          "bbox": {
+            "x_min": 10.052,
+            "y_min": 6.905,
+            "x_max": 12.985,
+            "y_max": 7.017
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7979b9",
+          "text": "facilidad.",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.402,
+            "x_max": 12.992,
+            "y_max": 6.508
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7979b9",
+          "text": "el",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.402,
+            "x_max": 12.992,
+            "y_max": 6.508
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7979b9",
+          "text": "la",
+          "bbox": {
+            "x_min": 11.397,
+            "y_min": 6.502,
+            "x_max": 13.037,
+            "y_max": 6.605
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7979b9",
+          "text": "o",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7979b9",
+          "text": "En",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7979b9",
+          "text": "620",
+          "bbox": {
+            "x_min": 10.052,
+            "y_min": 6.905,
+            "x_max": 12.985,
+            "y_max": 7.017
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7171b5",
+          "text": "del",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 5.897,
+            "x_max": 13.117,
+            "y_max": 6.005
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7171b5",
+          "text": "PIEL:",
+          "bbox": {
+            "x_min": 11.4,
+            "y_min": 6.598,
+            "x_max": 12.98,
+            "y_max": 6.708
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7575b5",
+          "text": "de",
+          "bbox": {
+            "x_min": 10.052,
+            "y_min": 6.905,
+            "x_max": 12.985,
+            "y_max": 7.017
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6565ad",
+          "text": "Atención.",
+          "bbox": {
+            "x_min": 11.395,
+            "y_min": 5.592,
+            "x_max": 11.724,
+            "y_max": 5.696
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#595da9",
+          "text": "Detergente",
+          "bbox": {
+            "x_min": 11.392,
+            "y_min": 5.466,
+            "x_max": 12.154,
+            "y_max": 5.578
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "Contiene",
+          "bbox": {
+            "x_min": 11.39,
+            "y_min": 5.685,
+            "x_max": 12.968,
+            "y_max": 5.801
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "irritación",
+          "bbox": {
+            "x_min": 11.39,
+            "y_min": 5.797,
+            "x_max": 13.09,
+            "y_max": 5.903
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "grave.",
+          "bbox": {
+            "x_min": 11.39,
+            "y_min": 5.797,
+            "x_max": 13.09,
+            "y_max": 5.903
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "los",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 5.897,
+            "x_max": 13.117,
+            "y_max": 6.005
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "Enjuagar",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.096,
+            "x_max": 12.923,
+            "y_max": 6.205
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "cuando",
+          "bbox": {
+            "x_min": 11.392,
+            "y_min": 6.298,
+            "x_max": 13.058,
+            "y_max": 6.408
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "pueda",
+          "bbox": {
+            "x_min": 11.392,
+            "y_min": 6.298,
+            "x_max": 13.058,
+            "y_max": 6.408
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "con",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.402,
+            "x_max": 12.992,
+            "y_max": 6.508
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "Si",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.402,
+            "x_max": 12.992,
+            "y_max": 6.508
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "EN",
+          "bbox": {
+            "x_min": 11.4,
+            "y_min": 6.598,
+            "x_max": 12.98,
+            "y_max": 6.708
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "CONTACTO CON",
+          "bbox": {
+            "x_min": 11.4,
+            "y_min": 6.598,
+            "x_max": 12.98,
+            "y_max": 6.708
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "Lavar",
+          "bbox": {
+            "x_min": 11.4,
+            "y_min": 6.598,
+            "x_max": 12.98,
+            "y_max": 6.708
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "necesita",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "a",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "envase",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8989c1",
+          "text": "envase",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc1",
+          "text": "ocular",
+          "bbox": {
+            "x_min": 11.39,
+            "y_min": 5.797,
+            "x_max": 13.09,
+            "y_max": 5.903
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc1",
+          "text": "Puede provocar",
+          "bbox": {
+            "x_min": 11.39,
+            "y_min": 5.797,
+            "x_max": 13.09,
+            "y_max": 5.903
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc1",
+          "text": "reacción",
+          "bbox": {
+            "x_min": 11.39,
+            "y_min": 5.797,
+            "x_max": 13.09,
+            "y_max": 5.903
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc1",
+          "text": "protección.",
+          "bbox": {
+            "x_min": 11.389,
+            "y_min": 5.998,
+            "x_max": 13.191,
+            "y_max": 6.101
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc1",
+          "text": "OJOS:",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.096,
+            "x_max": 12.923,
+            "y_max": 6.205
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc1",
+          "text": "lavado.",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.402,
+            "x_max": 12.992,
+            "y_max": 6.508
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc1",
+          "text": "persiste",
+          "bbox": {
+            "x_min": 11.397,
+            "y_min": 6.502,
+            "x_max": 13.037,
+            "y_max": 6.605
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc1",
+          "text": "consejo",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc1",
+          "text": "el",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc1",
+          "text": "No",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6161ad",
+          "text": "Dixan Aromaterapia",
+          "bbox": {
+            "x_min": 11.393,
+            "y_min": 5.355,
+            "x_max": 12.687,
+            "y_max": 5.47
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6161ad",
+          "text": "Sensual.",
+          "bbox": {
+            "x_min": 11.393,
+            "y_min": 5.355,
+            "x_max": 12.687,
+            "y_max": 5.47
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6569ad",
+          "text": "Frescor",
+          "bbox": {
+            "x_min": 11.393,
+            "y_min": 5.355,
+            "x_max": 12.687,
+            "y_max": 5.47
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6161a9",
+          "text": "para",
+          "bbox": {
+            "x_min": 11.392,
+            "y_min": 5.466,
+            "x_max": 12.154,
+            "y_max": 5.578
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d5da9",
+          "text": "ropa.",
+          "bbox": {
+            "x_min": 11.392,
+            "y_min": 5.466,
+            "x_max": 12.154,
+            "y_max": 5.578
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc5",
+          "text": "2-Methyl-2H-isothiazol-3-one,",
+          "bbox": {
+            "x_min": 11.39,
+            "y_min": 5.685,
+            "x_max": 12.968,
+            "y_max": 5.801
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc5",
+          "text": "varios",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 6.203,
+            "x_max": 13.048,
+            "y_max": 6.31
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc5",
+          "text": "Quitar",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 6.203,
+            "x_max": 13.048,
+            "y_max": 6.31
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc5",
+          "text": "DE",
+          "bbox": {
+            "x_min": 11.4,
+            "y_min": 6.598,
+            "x_max": 12.98,
+            "y_max": 6.708
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc5",
+          "text": "sistema",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc5",
+          "text": "Servicio",
+          "bbox": {
+            "x_min": 10.052,
+            "y_min": 6.905,
+            "x_max": 12.985,
+            "y_max": 7.017
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8dc5",
+          "text": "Información",
+          "bbox": {
+            "x_min": 10.052,
+            "y_min": 6.905,
+            "x_max": 12.985,
+            "y_max": 7.017
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9595c9",
+          "text": "Provoca",
+          "bbox": {
+            "x_min": 11.39,
+            "y_min": 5.685,
+            "x_max": 12.968,
+            "y_max": 5.801
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9595c9",
+          "text": "estén",
+          "bbox": {
+            "x_min": 11.392,
+            "y_min": 6.298,
+            "x_max": 13.058,
+            "y_max": 6.408
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9595c9",
+          "text": "médico.",
+          "bbox": {
+            "x_min": 11.397,
+            "y_min": 6.502,
+            "x_max": 13.037,
+            "y_max": 6.605
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9595c9",
+          "text": "vacío",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9999c9",
+          "text": "una",
+          "bbox": {
+            "x_min": 11.39,
+            "y_min": 5.797,
+            "x_max": 13.09,
+            "y_max": 5.903
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9999c9",
+          "text": "ocular:",
+          "bbox": {
+            "x_min": 11.397,
+            "y_min": 6.502,
+            "x_max": 13.037,
+            "y_max": 6.605
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9999c9",
+          "text": "un",
+          "bbox": {
+            "x_min": 11.397,
+            "y_min": 6.502,
+            "x_max": 13.037,
+            "y_max": 6.605
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9595c5",
+          "text": "en",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 5.897,
+            "x_max": 13.117,
+            "y_max": 6.005
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9595c5",
+          "text": "teléfono",
+          "bbox": {
+            "x_min": 10.052,
+            "y_min": 6.905,
+            "x_max": 12.985,
+            "y_max": 7.017
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6165ad",
+          "text": "la",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 5.897,
+            "x_max": 13.117,
+            "y_max": 6.005
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "piel.",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 5.897,
+            "x_max": 13.117,
+            "y_max": 6.005
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "de",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 5.897,
+            "x_max": 13.117,
+            "y_max": 6.005
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "guantes/gafas",
+          "bbox": {
+            "x_min": 11.389,
+            "y_min": 5.998,
+            "x_max": 13.191,
+            "y_max": 6.101
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "DE",
+          "bbox": {
+            "x_min": 11.389,
+            "y_min": 5.998,
+            "x_max": 13.191,
+            "y_max": 6.101
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "durante",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 6.203,
+            "x_max": 13.048,
+            "y_max": 6.31
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "de",
+          "bbox": {
+            "x_min": 11.392,
+            "y_min": 6.298,
+            "x_max": 13.058,
+            "y_max": 6.408
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "irritación",
+          "bbox": {
+            "x_min": 11.397,
+            "y_min": 6.502,
+            "x_max": 13.037,
+            "y_max": 6.605
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "el",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "selectiva",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "su",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "ingerir.",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "caso",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "consultar",
+          "bbox": {
+            "x_min": 10.052,
+            "y_min": 6.905,
+            "x_max": 12.985,
+            "y_max": 7.017
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9191c5",
+          "text": "Toxicológica,",
+          "bbox": {
+            "x_min": 10.052,
+            "y_min": 6.905,
+            "x_max": 12.985,
+            "y_max": 7.017
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585bd",
+          "text": "Mantener",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 5.897,
+            "x_max": 13.117,
+            "y_max": 6.005
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585bd",
+          "text": "Llevar",
+          "bbox": {
+            "x_min": 11.389,
+            "y_min": 5.998,
+            "x_max": 13.191,
+            "y_max": 6.101
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585bd",
+          "text": "EN",
+          "bbox": {
+            "x_min": 11.389,
+            "y_min": 5.998,
+            "x_max": 13.191,
+            "y_max": 6.101
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585bd",
+          "text": "minutos.",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 6.203,
+            "x_max": 13.048,
+            "y_max": 6.31
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585bd",
+          "text": "lentes",
+          "bbox": {
+            "x_min": 11.392,
+            "y_min": 6.298,
+            "x_max": 13.058,
+            "y_max": 6.408
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585bd",
+          "text": "presentes",
+          "bbox": {
+            "x_min": 11.392,
+            "y_min": 6.298,
+            "x_max": 13.058,
+            "y_max": 6.408
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585bd",
+          "text": "a",
+          "bbox": {
+            "x_min": 11.397,
+            "y_min": 6.502,
+            "x_max": 13.037,
+            "y_max": 6.605
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585bd",
+          "text": "CASO",
+          "bbox": {
+            "x_min": 11.4,
+            "y_min": 6.598,
+            "x_max": 12.98,
+            "y_max": 6.708
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585bd",
+          "text": "con",
+          "bbox": {
+            "x_min": 11.4,
+            "y_min": 6.598,
+            "x_max": 12.98,
+            "y_max": 6.708
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585bd",
+          "text": "se",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585bd",
+          "text": "medico,",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585bd",
+          "text": "recogida",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8181bd",
+          "text": "fuera",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 5.897,
+            "x_max": 13.117,
+            "y_max": 6.005
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8181bd",
+          "text": "niños.",
+          "bbox": {
+            "x_min": 11.389,
+            "y_min": 5.998,
+            "x_max": 13.191,
+            "y_max": 6.101
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8181bd",
+          "text": "CONTACTO",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.096,
+            "x_max": 12.923,
+            "y_max": 6.205
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8181bd",
+          "text": "y",
+          "bbox": {
+            "x_min": 11.392,
+            "y_min": 6.298,
+            "x_max": 13.058,
+            "y_max": 6.408
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8181bd",
+          "text": "Consultar",
+          "bbox": {
+            "x_min": 11.397,
+            "y_min": 6.502,
+            "x_max": 13.037,
+            "y_max": 6.605
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8181bd",
+          "text": "abundante",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8181bd",
+          "text": "etiqueta.",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585c1",
+          "text": "alcance",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 5.897,
+            "x_max": 13.117,
+            "y_max": 6.005
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585c1",
+          "text": "CASO",
+          "bbox": {
+            "x_min": 11.389,
+            "y_min": 5.998,
+            "x_max": 13.191,
+            "y_max": 6.101
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585c1",
+          "text": "contacto",
+          "bbox": {
+            "x_min": 11.392,
+            "y_min": 6.298,
+            "x_max": 13.058,
+            "y_max": 6.408
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585c1",
+          "text": "hacerse",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.402,
+            "x_max": 12.992,
+            "y_max": 6.508
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8585c1",
+          "text": "Si",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8589c1",
+          "text": "de",
+          "bbox": {
+            "x_min": 11.389,
+            "y_min": 5.998,
+            "x_max": 13.191,
+            "y_max": 6.101
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8589c1",
+          "text": "LOS",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.096,
+            "x_max": 12.923,
+            "y_max": 6.205
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#797db9",
+          "text": "CON",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.096,
+            "x_max": 12.923,
+            "y_max": 6.205
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#797db9",
+          "text": "420. UFI:",
+          "bbox": {
+            "x_min": 10.052,
+            "y_min": 6.905,
+            "x_max": 12.985,
+            "y_max": 7.017
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8185bd",
+          "text": "con",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.096,
+            "x_max": 12.923,
+            "y_max": 6.205
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8185bd",
+          "text": "las",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 6.203,
+            "x_max": 13.048,
+            "y_max": 6.31
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8185bd",
+          "text": "con",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.402,
+            "x_max": 12.992,
+            "y_max": 6.508
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8185bd",
+          "text": "LA",
+          "bbox": {
+            "x_min": 11.4,
+            "y_min": 6.598,
+            "x_max": 12.98,
+            "y_max": 6.708
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8185bd",
+          "text": "mediante",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8185bd",
+          "text": "Médico",
+          "bbox": {
+            "x_min": 10.052,
+            "y_min": 6.905,
+            "x_max": 12.985,
+            "y_max": 7.017
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7d7dbd",
+          "text": "agua",
+          "bbox": {
+            "x_min": 11.394,
+            "y_min": 6.096,
+            "x_max": 12.923,
+            "y_max": 6.205
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#898dc1",
+          "text": "cuidadosamente",
+          "bbox": {
+            "x_min": 11.391,
+            "y_min": 6.203,
+            "x_max": 13.048,
+            "y_max": 6.31
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#898dc1",
+          "text": "la",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7d81bd",
+          "text": "mano",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9d9dcd",
+          "text": "Eliminar",
+          "bbox": {
+            "x_min": 10.053,
+            "y_min": 6.702,
+            "x_max": 13.194,
+            "y_max": 6.814
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9d9dcd",
+          "text": "al",
+          "bbox": {
+            "x_min": 10.052,
+            "y_min": 6.905,
+            "x_max": 12.985,
+            "y_max": 7.017
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9599c9",
+          "text": "de",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9195c5",
+          "text": "municipio.",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7d81b9",
+          "text": "de",
+          "bbox": {
+            "x_min": 10.056,
+            "y_min": 6.804,
+            "x_max": 13.139,
+            "y_max": 6.916
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d91c5",
+          "text": "accidente",
+          "bbox": {
+            "x_min": 10.052,
+            "y_min": 6.905,
+            "x_max": 12.985,
+            "y_max": 7.017
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#bd752d",
+          "text": "mm",
+          "bbox": {
+            "x_min": 13.833,
+            "y_min": 6.328,
+            "x_max": 13.991,
+            "y_max": 6.965
+          }
+        }
+      ]
+    },
+    "line_spacing_120pct": {
+      "passed": false,
+      "violation_count": 4,
+      "violations": [
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "alérgica en la piel. Mantener fuera del alcance de los",
+          "line_below": "niños. Llevar guantes/gafas de protección. EN CASO DE",
+          "baseline_ratio": 1.169,
+          "spacing_ratio": 0.967,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.0981,
+          "cap_height_raw": 0.084,
+          "gap_raw": 0.1002,
+          "avg_line_height_raw": 0.1036,
+          "bbox_above": {
+            "x_min": 11.391,
+            "y_min": 5.897,
+            "x_max": 13.117,
+            "y_max": 6.005
+          },
+          "bbox_below": {
+            "x_min": 11.389,
+            "y_min": 5.998,
+            "x_max": 13.191,
+            "y_max": 6.101
+          },
+          "baseline_gap_mm": 2.49,
+          "cap_height_mm": 2.13,
+          "cap_height_pt": 6.0,
+          "gap_mm": 2.55,
+          "avg_line_height_mm": 2.63,
+          "avg_line_height_pt": 7.5
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "cuidadosamente durante varios minutos. Quitar las",
+          "line_below": "lentes de contacto cuando estén presentes y pueda",
+          "baseline_ratio": 1.158,
+          "spacing_ratio": 0.929,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.0972,
+          "cap_height_raw": 0.084,
+          "gap_raw": 0.096,
+          "avg_line_height_raw": 0.1033,
+          "bbox_above": {
+            "x_min": 11.391,
+            "y_min": 6.203,
+            "x_max": 13.048,
+            "y_max": 6.31
+          },
+          "bbox_below": {
+            "x_min": 11.392,
+            "y_min": 6.298,
+            "x_max": 13.058,
+            "y_max": 6.408
+          },
+          "baseline_gap_mm": 2.47,
+          "cap_height_mm": 2.13,
+          "cap_height_pt": 6.0,
+          "gap_mm": 2.44,
+          "avg_line_height_mm": 2.62,
+          "avg_line_height_pt": 7.4
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "hacerse con facilidad. Proseguir con el lavado. Si",
+          "line_below": "persiste la irritación ocular: Consultar a un médico.",
+          "baseline_ratio": 1.173,
+          "spacing_ratio": 0.963,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.0985,
+          "cap_height_raw": 0.084,
+          "gap_raw": 0.099,
+          "avg_line_height_raw": 0.1028,
+          "bbox_above": {
+            "x_min": 11.394,
+            "y_min": 6.402,
+            "x_max": 12.992,
+            "y_max": 6.508
+          },
+          "bbox_below": {
+            "x_min": 11.397,
+            "y_min": 6.502,
+            "x_max": 13.037,
+            "y_max": 6.605
+          },
+          "baseline_gap_mm": 2.5,
+          "cap_height_mm": 2.13,
+          "cap_height_pt": 6.0,
+          "gap_mm": 2.51,
+          "avg_line_height_mm": 2.61,
+          "avg_line_height_pt": 7.4
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "persiste la irritación ocular: Consultar a un médico.",
+          "line_below": "EN CASO DE CONTACTO CON LA PIEL: Lavar con",
+          "baseline_ratio": 1.198,
+          "spacing_ratio": 0.939,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.1006,
+          "cap_height_raw": 0.084,
+          "gap_raw": 0.0978,
+          "avg_line_height_raw": 0.1042,
+          "bbox_above": {
+            "x_min": 11.397,
+            "y_min": 6.502,
+            "x_max": 13.037,
+            "y_max": 6.605
+          },
+          "bbox_below": {
+            "x_min": 11.4,
+            "y_min": 6.598,
+            "x_max": 12.98,
+            "y_max": 6.708
+          },
+          "baseline_gap_mm": 2.55,
+          "cap_height_mm": 2.13,
+          "cap_height_pt": 6.0,
+          "gap_mm": 2.49,
+          "avg_line_height_mm": 2.65,
+          "avg_line_height_pt": 7.5
+        }
+      ]
+    },
+    "single_font_family": {
+      "passed": true,
+      "top_font": "Arial",
+      "top_font_pct": 86.5,
+      "threshold_pct": 75.0,
+      "fonts_found": [
+        "Arial",
+        "Segoe UI",
+        "Tahoma"
+      ],
+      "font_breakdown": [
+        {
+          "category": "sans-serif",
+          "weighted_pct": 100.0,
+          "raw_chars": 727,
+          "top_primary_font": "Arial",
+          "all_primary_fonts": [
+            "Arial",
+            "Tahoma",
+            "Segoe UI"
+          ],
+          "font_details": [
+            {
+              "font": "Arial",
+              "weighted_pct": 86.5
+            },
+            {
+              "font": "Tahoma",
+              "weighted_pct": 12.6
+            },
+            {
+              "font": "Segoe UI",
+              "weighted_pct": 0.9
+            }
+          ],
+          "examples": [
+            {
+              "text": "Detergente",
+              "font": "Arial",
+              "bbox": {
+                "x_min": 11.392,
+                "y_min": 5.466,
+                "x_max": 12.154,
+                "y_max": 5.578
+              },
+              "line": "Detergente para ropa.",
+              "confidence": 0.99,
+              "chars": 10
+            },
+            {
+              "text": "Contiene",
+              "font": "Arial",
+              "bbox": {
+                "x_min": 11.39,
+                "y_min": 5.685,
+                "x_max": 12.968,
+                "y_max": 5.801
+              },
+              "line": "Contiene 2-Methyl-2H-isothiazol-3-one, Provoca",
+              "confidence": 0.99,
+              "chars": 8
+            },
+            {
+              "text": "irritación",
+              "font": "Arial",
+              "bbox": {
+                "x_min": 11.39,
+                "y_min": 5.797,
+                "x_max": 13.09,
+                "y_max": 5.903
+              },
+              "line": "irritación ocular grave. Puede provocar una reacción",
+              "confidence": 0.99,
+              "chars": 10
+            },
+            {
+              "text": "los",
+              "font": "Tahoma",
+              "bbox": {
+                "x_min": 11.391,
+                "y_min": 5.897,
+                "x_max": 13.117,
+                "y_max": 6.005
+              },
+              "line": "alérgica en la piel. Mantener fuera del alcance de los",
+              "confidence": 0.99,
+              "chars": 3
+            },
+            {
+              "text": "Proseguir",
+              "font": "Tahoma",
+              "bbox": {
+                "x_min": 11.394,
+                "y_min": 6.402,
+                "x_max": 12.992,
+                "y_max": 6.508
+              },
+              "line": "hacerse con facilidad. Proseguir con el lavado. Si",
+              "confidence": 0.99,
+              "chars": 9
+            },
+            {
+              "text": "la",
+              "font": "Tahoma",
+              "bbox": {
+                "x_min": 10.053,
+                "y_min": 6.702,
+                "x_max": 13.194,
+                "y_max": 6.814
+              },
+              "line": "abundante agua. Si se necesita consejo medico, tener a mano el envase o la etiqueta. Eliminar el",
+              "confidence": 0.99,
+              "chars": 2
+            },
+            {
+              "text": "DE",
+              "font": "Segoe UI",
+              "bbox": {
+                "x_min": 11.389,
+                "y_min": 5.998,
+                "x_max": 13.191,
+                "y_max": 6.101
+              },
+              "line": "niños. Llevar guantes/gafas de protección. EN CASO DE",
+              "confidence": 0.95,
+              "chars": 2
+            },
+            {
+              "text": "EN",
+              "font": "Segoe UI",
+              "bbox": {
+                "x_min": 11.389,
+                "y_min": 5.998,
+                "x_max": 13.191,
+                "y_max": 6.101
+              },
+              "line": "niños. Llevar guantes/gafas de protección. EN CASO DE",
+              "confidence": 0.99,
+              "chars": 2
+            },
+            {
+              "text": "EN",
+              "font": "Segoe UI",
+              "bbox": {
+                "x_min": 11.4,
+                "y_min": 6.598,
+                "x_max": 12.98,
+                "y_max": 6.708
+              },
+              "line": "EN CASO DE CONTACTO CON LA PIEL: Lavar con",
+              "confidence": 0.99,
+              "chars": 2
+            }
+          ]
+        }
+      ]
+    },
+    "no_serif_fonts": {
+      "passed": true,
+      "serif_total_pct": 0,
+      "threshold_pct": 1.0,
+      "violation_count": 0,
+      "violations": []
+    },
+    "clp_label_area": {
+      "passed": true,
+      "capacity_l": 3.0,
+      "capacity_source": "auto-detected from \"3,000 L\"",
+      "capacity_assumed": false,
+      "warning": false,
+      "hard_requirement": false,
+      "width_mm": 100.1,
+      "height_mm": 42.2,
+      "area_mm2": 4221.8,
+      "required_width_mm": 52,
+      "required_height_mm": 74,
+      "required_area_mm2": 3848.0,
+      "bracket_label": "> 0.5 – 3 L"
+    }
+  },
+  "all_passed": false
+}

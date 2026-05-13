@@ -1,0 +1,4937 @@
+{
+  "file": "artwork-images\\30699949_3 Pur Aloe Vera Balsam 4000 ml CZ,HU,MD,PL,RO,SK.pdf",
+  "engine_used": "hybrid",
+  "region_source": "cu",
+  "dimensions_source": "di-heuristic",
+  "cu_semantics": {
+    "start_text": "CZ - Přípravek na ruční mytí nádobí. Varování.",
+    "end_text": "MD: Importator M.A.G. S.R.L., Str. Ginta Latină nr. 13, ap. 72 / Str. Uzinelor, Nr. 12/3, tel. +373 22 410200, loc. Chișinău, Republica Moldova.",
+    "signal_word": "Varování.",
+    "languages": [
+      "cz",
+      "sk",
+      "hu",
+      "pl",
+      "ro",
+      "md"
+    ],
+    "h_phrases": [
+      "H319"
+    ],
+    "p_phrases": [
+      "P102",
+      "P305+P351+P338"
+    ],
+    "contact_phone": "+420 220 101 100,+421 2 333 19 111,+36 1 372 5555,22 5656 000,+40-21-2032600,+373 22 410200",
+    "contact_url": "www.henkel.cz,www.henkel.sk,www.henkel.hu,www.henkel.pl,www.henkel.ro,www.cleanright.eu",
+    "manufacturer": "Henkel Central Eastern Europe Operations GmbH"
+  },
+  "cu_boundary_info": {
+    "start_matched": true,
+    "start_y": 1.1718,
+    "end_matched": true,
+    "end_y": 6.2941,
+    "boundary_confidence": "high",
+    "bbox_source": "di-synth-from-cu-boundary"
+  },
+  "page": {
+    "width": 12.125,
+    "height": 10.625,
+    "unit": "inch"
+  },
+  "dimensions": {
+    "detected": [
+      {
+        "value_mm": 133.1,
+        "direction": "horizontal",
+        "text": "133,1 mm",
+        "panel": null,
+        "bbox": {
+          "x_min": 1.026,
+          "y_min": 0.19,
+          "x_max": 1.498,
+          "y_max": 0.304
+        }
+      },
+      {
+        "value_mm": 240.0,
+        "direction": "vertical",
+        "text": "240 mm",
+        "panel": null,
+        "bbox": {
+          "x_min": 0.218,
+          "y_min": 9.553,
+          "x_max": 0.325,
+          "y_max": 9.937
+        }
+      }
+    ]
+  },
+  "artwork_bbox": null,
+  "region_of_interest": {
+    "x_min": 5.445,
+    "y_min": 1.172,
+    "x_max": 11.695,
+    "y_max": 6.294,
+    "description": "CLP/GHS regulatory safety text block",
+    "corners": [
+      [
+        5.445,
+        1.172
+      ],
+      [
+        11.695,
+        1.172
+      ],
+      [
+        11.695,
+        6.294
+      ],
+      [
+        5.445,
+        6.294
+      ]
+    ],
+    "width_mm": 158.8,
+    "height_mm": 130.1
+  },
+  "checks": {
+    "black_on_white": {
+      "passed": false,
+      "violation_count": 334,
+      "violations": [
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#255da9",
+          "text": "CZ",
+          "bbox": {
+            "x_min": 8.456,
+            "y_min": 1.172,
+            "x_max": 10.695,
+            "y_max": 1.303
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9d9d9d",
+          "text": "Müllnergasse",
+          "bbox": {
+            "x_min": 5.452,
+            "y_min": 5.221,
+            "x_max": 5.873,
+            "y_max": 5.29
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9d9d9d",
+          "text": "+43 1",
+          "bbox": {
+            "x_min": 5.462,
+            "y_min": 5.363,
+            "x_max": 6.677,
+            "y_max": 5.439
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#9d9d9d",
+          "text": "888",
+          "bbox": {
+            "x_min": 5.462,
+            "y_min": 5.363,
+            "x_max": 6.677,
+            "y_max": 5.439
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#959595",
+          "text": "31",
+          "bbox": {
+            "x_min": 5.452,
+            "y_min": 5.221,
+            "x_max": 5.873,
+            "y_max": 5.29
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#a19d9d",
+          "text": "1090",
+          "bbox": {
+            "x_min": 5.452,
+            "y_min": 5.294,
+            "x_max": 5.984,
+            "y_max": 5.365
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#a19d9d",
+          "text": "80",
+          "bbox": {
+            "x_min": 5.462,
+            "y_min": 5.363,
+            "x_max": 6.677,
+            "y_max": 5.439
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#a1a1a1",
+          "text": "Vienna,",
+          "bbox": {
+            "x_min": 5.452,
+            "y_min": 5.294,
+            "x_max": 5.984,
+            "y_max": 5.365
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#a1a1a1",
+          "text": "office.dc@design-center.co.at",
+          "bbox": {
+            "x_min": 5.462,
+            "y_min": 5.363,
+            "x_max": 6.677,
+            "y_max": 5.439
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#999999",
+          "text": "Austria",
+          "bbox": {
+            "x_min": 5.452,
+            "y_min": 5.294,
+            "x_max": 5.984,
+            "y_max": 5.365
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#999999",
+          "text": "24",
+          "bbox": {
+            "x_min": 5.462,
+            "y_min": 5.363,
+            "x_max": 6.677,
+            "y_max": 5.439
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#a5a5a5",
+          "text": "/",
+          "bbox": {
+            "x_min": 5.462,
+            "y_min": 5.363,
+            "x_max": 6.677,
+            "y_max": 5.439
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#615d61",
+          "text": "USED",
+          "bbox": {
+            "x_min": 5.459,
+            "y_min": 5.517,
+            "x_max": 5.937,
+            "y_max": 5.595
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#616161",
+          "text": "COLOURS",
+          "bbox": {
+            "x_min": 5.459,
+            "y_min": 5.517,
+            "x_max": 5.937,
+            "y_max": 5.595
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#8d8d8d",
+          "text": "Cyan Magenta Yellow",
+          "bbox": {
+            "x_min": 5.636,
+            "y_min": 5.721,
+            "x_max": 5.786,
+            "y_max": 5.797
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7d797d",
+          "text": "SEAL-ID",
+          "bbox": {
+            "x_min": 6.199,
+            "y_min": 5.639,
+            "x_max": 6.383,
+            "y_max": 5.702
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#f5858d",
+          "text": "30699949",
+          "bbox": {
+            "x_min": 6.308,
+            "y_min": 5.728,
+            "x_max": 6.624,
+            "y_max": 5.806
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#f5858d",
+          "text": "9000101824728",
+          "bbox": {
+            "x_min": 6.309,
+            "y_min": 6.19,
+            "x_max": 6.793,
+            "y_max": 6.27
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#818181",
+          "text": "IDH-ARTICLE-NUMBER",
+          "bbox": {
+            "x_min": 6.199,
+            "y_min": 5.869,
+            "x_max": 6.722,
+            "y_max": 5.939
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#f5818d",
+          "text": "3120472",
+          "bbox": {
+            "x_min": 6.308,
+            "y_min": 5.962,
+            "x_max": 6.57,
+            "y_max": 6.042
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7d7d7d",
+          "text": "EAN-CODE",
+          "bbox": {
+            "x_min": 6.195,
+            "y_min": 6.101,
+            "x_max": 6.45,
+            "y_max": 6.166
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "Přípravek na",
+          "bbox": {
+            "x_min": 8.456,
+            "y_min": 1.172,
+            "x_max": 10.695,
+            "y_max": 1.303
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "Distributor:",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 1.975,
+            "x_max": 11.055,
+            "y_max": 2.121
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "Prostriedok",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 2.248,
+            "x_max": 11.139,
+            "y_max": 2.388
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "riadu.",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 2.248,
+            "x_max": 11.139,
+            "y_max": 2.388
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "Distribútor:",
+          "bbox": {
+            "x_min": 8.033,
+            "y_min": 2.917,
+            "x_max": 11.318,
+            "y_max": 3.061
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "HU",
+          "bbox": {
+            "x_min": 7.039,
+            "y_min": 3.325,
+            "x_max": 11.411,
+            "y_max": 3.466
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "Kézi mosogatószer.",
+          "bbox": {
+            "x_min": 7.039,
+            "y_min": 3.325,
+            "x_max": 11.411,
+            "y_max": 3.466
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "Forgalmazza:",
+          "bbox": {
+            "x_min": 7.267,
+            "y_min": 3.728,
+            "x_max": 11.49,
+            "y_max": 3.863
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "do ręcznego mycia naczyń.",
+          "bbox": {
+            "x_min": 7.398,
+            "y_min": 3.998,
+            "x_max": 11.528,
+            "y_max": 4.141
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "Dystrybutor:",
+          "bbox": {
+            "x_min": 7.664,
+            "y_min": 4.673,
+            "x_max": 11.621,
+            "y_max": 4.806
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "RO/MD",
+          "bbox": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "Detergent pentru",
+          "bbox": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961ad",
+          "text": "a",
+          "bbox": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2d65ad",
+          "text": "na umývanie",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 2.248,
+            "x_max": 11.139,
+            "y_max": 2.388
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2d65ad",
+          "text": "spălarea manuală",
+          "bbox": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2d65ad",
+          "text": "vaselor.",
+          "bbox": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2d65ad",
+          "text": "Distribuitor:",
+          "bbox": {
+            "x_min": 7.932,
+            "y_min": 5.748,
+            "x_max": 11.695,
+            "y_max": 5.885
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4d7db9",
+          "text": "minut",
+          "bbox": {
+            "x_min": 7.661,
+            "y_min": 1.574,
+            "x_max": 10.937,
+            "y_max": 1.715
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4d7db9",
+          "text": "ČR,",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 1.975,
+            "x_max": 11.055,
+            "y_max": 2.121
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4d7db9",
+          "text": "Több",
+          "bbox": {
+            "x_min": 7.119,
+            "y_min": 3.459,
+            "x_max": 11.436,
+            "y_max": 3.598
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4d7db9",
+          "text": ".:",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4d7db9",
+          "text": "OCZU:",
+          "bbox": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4d7db9",
+          "text": "Sp. z",
+          "bbox": {
+            "x_min": 7.664,
+            "y_min": 4.673,
+            "x_max": 11.621,
+            "y_max": 4.806
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4d7db9",
+          "text": "41,",
+          "bbox": {
+            "x_min": 7.664,
+            "y_min": 4.673,
+            "x_max": 11.621,
+            "y_max": 4.806
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4d7db9",
+          "text": "CU OCHII:",
+          "bbox": {
+            "x_min": 7.854,
+            "y_min": 5.344,
+            "x_max": 11.68,
+            "y_max": 5.485
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4d7db9",
+          "text": "de",
+          "bbox": {
+            "x_min": 7.885,
+            "y_min": 5.479,
+            "x_max": 11.681,
+            "y_max": 5.617
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7599c9",
+          "text": "-",
+          "bbox": {
+            "x_min": 8.456,
+            "y_min": 1.172,
+            "x_max": 10.695,
+            "y_max": 1.303
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#396db1",
+          "text": "ruční",
+          "bbox": {
+            "x_min": 8.456,
+            "y_min": 1.172,
+            "x_max": 10.695,
+            "y_max": 1.303
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#3169ad",
+          "text": "mytí",
+          "bbox": {
+            "x_min": 8.456,
+            "y_min": 1.172,
+            "x_max": 10.695,
+            "y_max": 1.303
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961a9",
+          "text": "nádobí.",
+          "bbox": {
+            "x_min": 8.456,
+            "y_min": 1.172,
+            "x_max": 10.695,
+            "y_max": 1.303
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2961a9",
+          "text": "Płyn",
+          "bbox": {
+            "x_min": 7.398,
+            "y_min": 3.998,
+            "x_max": 11.528,
+            "y_max": 4.141
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Varování. Způsobuje",
+          "bbox": {
+            "x_min": 8.456,
+            "y_min": 1.172,
+            "x_max": 10.695,
+            "y_max": 1.303
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Je-li nutná",
+          "bbox": {
+            "x_min": 8.142,
+            "y_min": 1.306,
+            "x_max": 10.803,
+            "y_max": 1.443
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "PŘI ZASAŽENÍ OČÍ:",
+          "bbox": {
+            "x_min": 7.661,
+            "y_min": 1.574,
+            "x_max": 10.937,
+            "y_max": 1.715
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "opatrně vyplachujte vodou. Vyjměte",
+          "bbox": {
+            "x_min": 7.661,
+            "y_min": 1.574,
+            "x_max": 10.937,
+            "y_max": 1.715
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "čočky,",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 1.709,
+            "x_max": 10.979,
+            "y_max": 1.847
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "nasazeny",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 1.709,
+            "x_max": 10.979,
+            "y_max": 1.847
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "vyjmout snadno. Pokračujte",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 1.709,
+            "x_max": 10.979,
+            "y_max": 1.847
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Přetrvává-li podráždění",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 1.841,
+            "x_max": 11.016,
+            "y_max": 1.986
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "lékařskou pomoc/ošetření.",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 1.841,
+            "x_max": 11.016,
+            "y_max": 1.986
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "spol.",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 1.975,
+            "x_max": 11.055,
+            "y_max": 2.121
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "180",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.111,
+            "x_max": 11.09,
+            "y_max": 2.255
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "tel",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.111,
+            "x_max": 11.09,
+            "y_max": 2.255
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "220",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.111,
+            "x_max": 11.09,
+            "y_max": 2.255
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Pozor.",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 2.248,
+            "x_max": 11.139,
+            "y_max": 2.388
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "dispozícii obal",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 2.384,
+            "x_max": 11.185,
+            "y_max": 2.523
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "detí.",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.514,
+            "x_max": 11.218,
+            "y_max": 2.656
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "ZASIAHNUTÍ",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.514,
+            "x_max": 11.218,
+            "y_max": 2.656
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Niekoľko minút",
+          "bbox": {
+            "x_min": 8.033,
+            "y_min": 2.647,
+            "x_max": 11.251,
+            "y_max": 2.788
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "opatrne",
+          "bbox": {
+            "x_min": 8.033,
+            "y_min": 2.647,
+            "x_max": 11.251,
+            "y_max": 2.788
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "je to možné,",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 2.786,
+            "x_max": 11.285,
+            "y_max": 2.927
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "ich. Pokračujte",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 2.786,
+            "x_max": 11.285,
+            "y_max": 2.927
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "podráždenie",
+          "bbox": {
+            "x_min": 8.033,
+            "y_min": 2.917,
+            "x_max": 11.318,
+            "y_max": 3.061
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "SLOVENSKO, spol.",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 3.054,
+            "x_max": 11.335,
+            "y_max": 3.196
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "r.o.,",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 3.054,
+            "x_max": 11.335,
+            "y_max": 3.196
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Bratislava,",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 3.054,
+            "x_max": 11.335,
+            "y_max": 3.196
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "2",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 3.186,
+            "x_max": 11.384,
+            "y_max": 3.33
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "19",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 3.186,
+            "x_max": 11.384,
+            "y_max": 3.33
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "szemirritációt okoz.",
+          "bbox": {
+            "x_min": 7.039,
+            "y_min": 3.325,
+            "x_max": 11.411,
+            "y_max": 3.466
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "esetén",
+          "bbox": {
+            "x_min": 7.039,
+            "y_min": 3.325,
+            "x_max": 11.411,
+            "y_max": 3.466
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "címkéjét. Gyermekektől",
+          "bbox": {
+            "x_min": 7.119,
+            "y_min": 3.459,
+            "x_max": 11.436,
+            "y_max": 3.598
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "tartandó.",
+          "bbox": {
+            "x_min": 7.119,
+            "y_min": 3.459,
+            "x_max": 11.436,
+            "y_max": 3.598
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "KERÜLÉS",
+          "bbox": {
+            "x_min": 7.119,
+            "y_min": 3.459,
+            "x_max": 11.436,
+            "y_max": 3.598
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "percig",
+          "bbox": {
+            "x_min": 7.119,
+            "y_min": 3.459,
+            "x_max": 11.436,
+            "y_max": 3.598
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "óvatos",
+          "bbox": {
+            "x_min": 7.194,
+            "y_min": 3.592,
+            "x_max": 11.471,
+            "y_max": 3.735
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "esetben",
+          "bbox": {
+            "x_min": 7.194,
+            "y_min": 3.592,
+            "x_max": 11.471,
+            "y_max": 3.735
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "eltávolítása,",
+          "bbox": {
+            "x_min": 7.194,
+            "y_min": 3.592,
+            "x_max": 11.471,
+            "y_max": 3.735
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "megoldható.",
+          "bbox": {
+            "x_min": 7.194,
+            "y_min": 3.592,
+            "x_max": 11.471,
+            "y_max": 3.735
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Ha",
+          "bbox": {
+            "x_min": 7.267,
+            "y_min": 3.728,
+            "x_max": 11.49,
+            "y_max": 3.863
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Ödön",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "10/B,",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "-",
+          "bbox": {
+            "x_min": 7.398,
+            "y_min": 3.998,
+            "x_max": 11.528,
+            "y_max": 4.141
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "oczy.",
+          "bbox": {
+            "x_min": 7.46,
+            "y_min": 4.138,
+            "x_max": 11.565,
+            "y_max": 4.276
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "konieczności zasięgnięcia",
+          "bbox": {
+            "x_min": 7.46,
+            "y_min": 4.138,
+            "x_max": 11.565,
+            "y_max": 4.276
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "pojemnik",
+          "bbox": {
+            "x_min": 7.46,
+            "y_min": 4.138,
+            "x_max": 11.565,
+            "y_max": 4.276
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "przed dziećmi.",
+          "bbox": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "DOSTANIA",
+          "bbox": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Ostrożnie",
+          "bbox": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "wodą przez",
+          "bbox": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "jeżeli",
+          "bbox": {
+            "x_min": 7.558,
+            "y_min": 4.405,
+            "x_max": 11.593,
+            "y_max": 4.545
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "drażniącego",
+          "bbox": {
+            "x_min": 7.61,
+            "y_min": 4.541,
+            "x_max": 11.612,
+            "y_max": 4.678
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "pod",
+          "bbox": {
+            "x_min": 7.61,
+            "y_min": 4.541,
+            "x_max": 11.612,
+            "y_max": 4.678
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "lekarza.",
+          "bbox": {
+            "x_min": 7.664,
+            "y_min": 4.673,
+            "x_max": 11.621,
+            "y_max": 4.806
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Domaniewska",
+          "bbox": {
+            "x_min": 7.664,
+            "y_min": 4.673,
+            "x_max": 11.621,
+            "y_max": 4.806
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "dla",
+          "bbox": {
+            "x_min": 7.707,
+            "y_min": 4.807,
+            "x_max": 11.647,
+            "y_max": 4.946
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "personelu",
+          "bbox": {
+            "x_min": 7.707,
+            "y_min": 4.807,
+            "x_max": 11.647,
+            "y_max": 4.946
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "tel.",
+          "bbox": {
+            "x_min": 7.707,
+            "y_min": 4.807,
+            "x_max": 11.647,
+            "y_max": 4.946
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "e-mail:",
+          "bbox": {
+            "x_min": 7.707,
+            "y_min": 4.807,
+            "x_max": 11.647,
+            "y_max": 4.946
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "www.henkel.pl.",
+          "bbox": {
+            "x_min": 7.748,
+            "y_min": 4.94,
+            "x_max": 11.656,
+            "y_max": 5.077
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "12",
+          "bbox": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "ochilor.",
+          "bbox": {
+            "x_min": 7.818,
+            "y_min": 5.209,
+            "x_max": 11.674,
+            "y_max": 5.347
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "eticheta produsului.",
+          "bbox": {
+            "x_min": 7.854,
+            "y_min": 5.344,
+            "x_max": 11.68,
+            "y_max": 5.485
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "se lăsa",
+          "bbox": {
+            "x_min": 7.854,
+            "y_min": 5.344,
+            "x_max": 11.68,
+            "y_max": 5.485
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "îndemâna",
+          "bbox": {
+            "x_min": 7.854,
+            "y_min": 5.344,
+            "x_max": 11.68,
+            "y_max": 5.485
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "CAZ DE CONTACT",
+          "bbox": {
+            "x_min": 7.854,
+            "y_min": 5.344,
+            "x_max": 11.68,
+            "y_max": 5.485
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "cu",
+          "bbox": {
+            "x_min": 7.885,
+            "y_min": 5.479,
+            "x_max": 11.681,
+            "y_max": 5.617
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "timp",
+          "bbox": {
+            "x_min": 7.885,
+            "y_min": 5.479,
+            "x_max": 11.681,
+            "y_max": 5.617
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "multe minute.",
+          "bbox": {
+            "x_min": 7.885,
+            "y_min": 5.479,
+            "x_max": 11.681,
+            "y_max": 5.617
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "de contact,",
+          "bbox": {
+            "x_min": 7.885,
+            "y_min": 5.479,
+            "x_max": 11.681,
+            "y_max": 5.617
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "este",
+          "bbox": {
+            "x_min": 7.913,
+            "y_min": 5.617,
+            "x_max": 11.69,
+            "y_max": 5.754
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "acest",
+          "bbox": {
+            "x_min": 7.913,
+            "y_min": 5.617,
+            "x_max": 11.69,
+            "y_max": 5.754
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "se poate",
+          "bbox": {
+            "x_min": 7.913,
+            "y_min": 5.617,
+            "x_max": 11.69,
+            "y_max": 5.754
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "clătiți. Dacă",
+          "bbox": {
+            "x_min": 7.913,
+            "y_min": 5.617,
+            "x_max": 11.69,
+            "y_max": 5.754
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "persista: consultați",
+          "bbox": {
+            "x_min": 7.932,
+            "y_min": 5.748,
+            "x_max": 11.695,
+            "y_max": 5.885
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "S.R.L., tr. GARA HERĂSTRĂU",
+          "bbox": {
+            "x_min": 7.932,
+            "y_min": 5.748,
+            "x_max": 11.695,
+            "y_max": 5.885
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "C,",
+          "bbox": {
+            "x_min": 7.958,
+            "y_min": 5.887,
+            "x_max": 11.691,
+            "y_max": 6.021
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Sector",
+          "bbox": {
+            "x_min": 7.958,
+            "y_min": 5.887,
+            "x_max": 11.691,
+            "y_max": 6.021
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "București, România,",
+          "bbox": {
+            "x_min": 7.958,
+            "y_min": 5.887,
+            "x_max": 11.691,
+            "y_max": 6.021
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Latină",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "13, ap.",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "12/3,",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5581bd",
+          "text": "Chișinău,",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "vážné",
+          "bbox": {
+            "x_min": 8.142,
+            "y_min": 1.306,
+            "x_max": 10.803,
+            "y_max": 1.443
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "pomoc, mějte",
+          "bbox": {
+            "x_min": 8.142,
+            "y_min": 1.306,
+            "x_max": 10.803,
+            "y_max": 1.443
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "ruce obal",
+          "bbox": {
+            "x_min": 7.881,
+            "y_min": 1.436,
+            "x_max": 10.881,
+            "y_max": 1.577
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "štítek výrobku. Uchovávejte mimo dosah dětí.",
+          "bbox": {
+            "x_min": 7.881,
+            "y_min": 1.436,
+            "x_max": 10.881,
+            "y_max": 1.577
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Několik",
+          "bbox": {
+            "x_min": 7.661,
+            "y_min": 1.574,
+            "x_max": 10.937,
+            "y_max": 1.715
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "kontaktní",
+          "bbox": {
+            "x_min": 7.661,
+            "y_min": 1.574,
+            "x_max": 10.937,
+            "y_max": 1.715
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "jsou-li",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 1.709,
+            "x_max": 10.979,
+            "y_max": 1.847
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "pokud je lze",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 1.709,
+            "x_max": 10.979,
+            "y_max": 1.847
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "ve vyplachování.",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 1.709,
+            "x_max": 10.979,
+            "y_max": 1.847
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Vyhledejte",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 1.841,
+            "x_max": 11.016,
+            "y_max": 1.986
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "s",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 1.975,
+            "x_max": 11.055,
+            "y_max": 2.121
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Boudníkova",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 1.975,
+            "x_max": 11.055,
+            "y_max": 2.121
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "101 100, e-mail: cz.info@henkel.com, www.henkel.cz",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.111,
+            "x_max": 11.09,
+            "y_max": 2.255
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Spôsobuje vážne podráždenie očí.",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 2.248,
+            "x_max": 11.139,
+            "y_max": 2.388
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "lekárska",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 2.384,
+            "x_max": 11.185,
+            "y_max": 2.523
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "majte",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 2.384,
+            "x_max": 11.185,
+            "y_max": 2.523
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "alebo etiketu výrobku. Uchovávajte mimo dosahu",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.514,
+            "x_max": 11.218,
+            "y_max": 2.656
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "ich",
+          "bbox": {
+            "x_min": 8.033,
+            "y_min": 2.647,
+            "x_max": 11.251,
+            "y_max": 2.788
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "vyplachujte vodou. Ak",
+          "bbox": {
+            "x_min": 8.033,
+            "y_min": 2.647,
+            "x_max": 11.251,
+            "y_max": 2.788
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "kontaktné šošovky",
+          "bbox": {
+            "x_min": 8.033,
+            "y_min": 2.647,
+            "x_max": 11.251,
+            "y_max": 2.788
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "vo vyplachovaní.",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 2.786,
+            "x_max": 11.285,
+            "y_max": 2.927
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "očí pretrváva: vyhľadajte lekársku pomoc/starostlivosť.",
+          "bbox": {
+            "x_min": 8.033,
+            "y_min": 2.917,
+            "x_max": 11.318,
+            "y_max": 3.061
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Nivy 55, 821 09",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 3.054,
+            "x_max": 11.335,
+            "y_max": 3.196
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "tel",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 3.186,
+            "x_max": 11.384,
+            "y_max": 3.33
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "(+421)",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 3.186,
+            "x_max": 11.384,
+            "y_max": 3.33
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "e-mail: henkel.slovensko@henkel.com, www.henkel.sk",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 3.186,
+            "x_max": 11.384,
+            "y_max": 3.33
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Figyelem. Súlyos",
+          "bbox": {
+            "x_min": 7.039,
+            "y_min": 3.325,
+            "x_max": 11.411,
+            "y_max": 3.466
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Orvosi tanácsadás",
+          "bbox": {
+            "x_min": 7.039,
+            "y_min": 3.325,
+            "x_max": 11.411,
+            "y_max": 3.466
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "kéznél",
+          "bbox": {
+            "x_min": 7.039,
+            "y_min": 3.325,
+            "x_max": 11.411,
+            "y_max": 3.466
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "termék edényét vagy",
+          "bbox": {
+            "x_min": 7.119,
+            "y_min": 3.459,
+            "x_max": 11.436,
+            "y_max": 3.598
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "elzárva",
+          "bbox": {
+            "x_min": 7.119,
+            "y_min": 3.459,
+            "x_max": 11.436,
+            "y_max": 3.598
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "SZEMBE",
+          "bbox": {
+            "x_min": 7.119,
+            "y_min": 3.459,
+            "x_max": 11.436,
+            "y_max": 3.598
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "tartó",
+          "bbox": {
+            "x_min": 7.194,
+            "y_min": 3.592,
+            "x_max": 11.471,
+            "y_max": 3.735
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "öblítés vízzel.",
+          "bbox": {
+            "x_min": 7.194,
+            "y_min": 3.592,
+            "x_max": 11.471,
+            "y_max": 3.735
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "kontaktlencsék",
+          "bbox": {
+            "x_min": 7.194,
+            "y_min": 3.592,
+            "x_max": 11.471,
+            "y_max": 3.735
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "könnyen",
+          "bbox": {
+            "x_min": 7.194,
+            "y_min": 3.592,
+            "x_max": 11.471,
+            "y_max": 3.735
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Az öblítés folytatása.",
+          "bbox": {
+            "x_min": 7.194,
+            "y_min": 3.592,
+            "x_max": 11.471,
+            "y_max": 3.735
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "szemirritáció",
+          "bbox": {
+            "x_min": 7.267,
+            "y_min": 3.728,
+            "x_max": 11.49,
+            "y_max": 3.863
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "ellátást",
+          "bbox": {
+            "x_min": 7.267,
+            "y_min": 3.728,
+            "x_max": 11.49,
+            "y_max": 3.863
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Henkel Magyarország",
+          "bbox": {
+            "x_min": 7.267,
+            "y_min": 3.728,
+            "x_max": 11.49,
+            "y_max": 3.863
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Budapest,",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "tel",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "+36",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "372 5555",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "consumerservice.hu@henkel.com,",
+          "bbox": {
+            "x_min": 7.398,
+            "y_min": 3.998,
+            "x_max": 11.528,
+            "y_max": 4.141
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Uwaga.",
+          "bbox": {
+            "x_min": 7.398,
+            "y_min": 3.998,
+            "x_max": 11.528,
+            "y_max": 4.141
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "drażniąco",
+          "bbox": {
+            "x_min": 7.46,
+            "y_min": 4.138,
+            "x_max": 11.565,
+            "y_max": 4.276
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "razie",
+          "bbox": {
+            "x_min": 7.46,
+            "y_min": 4.138,
+            "x_max": 11.565,
+            "y_max": 4.276
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "porady lekarza należy pokazać",
+          "bbox": {
+            "x_min": 7.46,
+            "y_min": 4.138,
+            "x_max": 11.565,
+            "y_max": 4.276
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "lub etykietę.",
+          "bbox": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "płukać",
+          "bbox": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "minut. Wyjąć soczewki kontaktowe,",
+          "bbox": {
+            "x_min": 7.558,
+            "y_min": 4.405,
+            "x_max": 11.593,
+            "y_max": 4.545
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "są",
+          "bbox": {
+            "x_min": 7.558,
+            "y_min": 4.405,
+            "x_max": 11.593,
+            "y_max": 4.545
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "łatwo",
+          "bbox": {
+            "x_min": 7.558,
+            "y_min": 4.405,
+            "x_max": 11.593,
+            "y_max": 4.545
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Nadal płukać.",
+          "bbox": {
+            "x_min": 7.558,
+            "y_min": 4.405,
+            "x_max": 11.593,
+            "y_max": 4.545
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "przypadku utrzymywania się działania",
+          "bbox": {
+            "x_min": 7.61,
+            "y_min": 4.541,
+            "x_max": 11.612,
+            "y_max": 4.678
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "oczy: Zasięgnąć porady/zgłosić",
+          "bbox": {
+            "x_min": 7.61,
+            "y_min": 4.541,
+            "x_max": 11.612,
+            "y_max": 4.678
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "opiekę",
+          "bbox": {
+            "x_min": 7.664,
+            "y_min": 4.673,
+            "x_max": 11.621,
+            "y_max": 4.806
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Polska",
+          "bbox": {
+            "x_min": 7.664,
+            "y_min": 4.673,
+            "x_max": 11.621,
+            "y_max": 4.806
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "o.o., ul.",
+          "bbox": {
+            "x_min": 7.664,
+            "y_min": 4.673,
+            "x_max": 11.621,
+            "y_max": 4.806
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "02-672 Warszawa.",
+          "bbox": {
+            "x_min": 7.664,
+            "y_min": 4.673,
+            "x_max": 11.621,
+            "y_max": 4.806
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "użytkowników i",
+          "bbox": {
+            "x_min": 7.707,
+            "y_min": 4.807,
+            "x_max": 11.647,
+            "y_max": 4.946
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "22 5656 000,",
+          "bbox": {
+            "x_min": 7.707,
+            "y_min": 4.807,
+            "x_max": 11.647,
+            "y_max": 4.946
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "consumerservice.pl@henkel.com",
+          "bbox": {
+            "x_min": 7.748,
+            "y_min": 4.94,
+            "x_max": 11.656,
+            "y_max": 5.077
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "dot.",
+          "bbox": {
+            "x_min": 7.748,
+            "y_min": 4.94,
+            "x_max": 11.656,
+            "y_max": 5.077
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "razie",
+          "bbox": {
+            "x_min": 7.748,
+            "y_min": 4.94,
+            "x_max": 11.656,
+            "y_max": 5.077
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "tel.",
+          "bbox": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "411",
+          "bbox": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Atenție. Provoacă o",
+          "bbox": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "gravă",
+          "bbox": {
+            "x_min": 7.818,
+            "y_min": 5.209,
+            "x_max": 11.674,
+            "y_max": 5.347
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Dacă",
+          "bbox": {
+            "x_min": 7.818,
+            "y_min": 5.209,
+            "x_max": 11.674,
+            "y_max": 5.347
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "necesară consultarea medicului,",
+          "bbox": {
+            "x_min": 7.818,
+            "y_min": 5.209,
+            "x_max": 11.674,
+            "y_max": 5.347
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "îndemână recipientul",
+          "bbox": {
+            "x_min": 7.818,
+            "y_min": 5.209,
+            "x_max": 11.674,
+            "y_max": 5.347
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "la",
+          "bbox": {
+            "x_min": 7.854,
+            "y_min": 5.344,
+            "x_max": 11.68,
+            "y_max": 5.485
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "copiilor. ÎN",
+          "bbox": {
+            "x_min": 7.854,
+            "y_min": 5.344,
+            "x_max": 11.68,
+            "y_max": 5.485
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Scoateți lentilele",
+          "bbox": {
+            "x_min": 7.885,
+            "y_min": 5.479,
+            "x_max": 11.681,
+            "y_max": 5.617
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "dacă",
+          "bbox": {
+            "x_min": 7.913,
+            "y_min": 5.617,
+            "x_max": 11.69,
+            "y_max": 5.754
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "lucru",
+          "bbox": {
+            "x_min": 7.913,
+            "y_min": 5.617,
+            "x_max": 11.69,
+            "y_max": 5.754
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "cu ușurință. Continuați",
+          "bbox": {
+            "x_min": 7.913,
+            "y_min": 5.617,
+            "x_max": 11.69,
+            "y_max": 5.754
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "medicul.",
+          "bbox": {
+            "x_min": 7.932,
+            "y_min": 5.748,
+            "x_max": 11.695,
+            "y_max": 5.885
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Henkel Romania",
+          "bbox": {
+            "x_min": 7.932,
+            "y_min": 5.748,
+            "x_max": 11.695,
+            "y_max": 5.885
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "www.henkel.ro, e-mail henkel.ro@henkel.com; MD: Importator M.A.G.",
+          "bbox": {
+            "x_min": 7.977,
+            "y_min": 6.018,
+            "x_max": 11.691,
+            "y_max": 6.155
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Ginta",
+          "bbox": {
+            "x_min": 7.977,
+            "y_min": 6.018,
+            "x_max": 11.691,
+            "y_max": 6.155
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "72",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "Nr.",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5985bd",
+          "text": "+373 22 410200,",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85bd",
+          "text": "podráždění",
+          "bbox": {
+            "x_min": 8.142,
+            "y_min": 1.306,
+            "x_max": 10.803,
+            "y_max": 1.443
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85bd",
+          "text": "očí:",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 1.841,
+            "x_max": 11.016,
+            "y_max": 1.986
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85bd",
+          "text": "2514/5,",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 1.975,
+            "x_max": 11.055,
+            "y_max": 2.121
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85bd",
+          "text": "je",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 2.384,
+            "x_max": 11.185,
+            "y_max": 2.523
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85bd",
+          "text": "Mlynské",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 3.054,
+            "x_max": 11.335,
+            "y_max": 3.196
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85bd",
+          "text": "Kft.,",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85bd",
+          "text": "fasor",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85bd",
+          "text": "apă",
+          "bbox": {
+            "x_min": 7.885,
+            "y_min": 5.479,
+            "x_max": 11.681,
+            "y_max": 5.617
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85bd",
+          "text": "2,",
+          "bbox": {
+            "x_min": 7.958,
+            "y_min": 5.887,
+            "x_max": 11.691,
+            "y_max": 6.021
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85bd",
+          "text": "+40-21-2032600,",
+          "bbox": {
+            "x_min": 7.958,
+            "y_min": 5.887,
+            "x_max": 11.691,
+            "y_max": 6.021
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6189c1",
+          "text": "očí.",
+          "bbox": {
+            "x_min": 8.142,
+            "y_min": 1.306,
+            "x_max": 10.803,
+            "y_max": 1.443
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6189c1",
+          "text": "00",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.111,
+            "x_max": 11.09,
+            "y_max": 2.255
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6189c1",
+          "text": "+420",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.111,
+            "x_max": 11.09,
+            "y_max": 2.255
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6189c1",
+          "text": "a",
+          "bbox": {
+            "x_min": 7.267,
+            "y_min": 3.728,
+            "x_max": 11.49,
+            "y_max": 3.863
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6189c1",
+          "text": "/",
+          "bbox": {
+            "x_min": 7.748,
+            "y_min": 4.94,
+            "x_max": 11.656,
+            "y_max": 5.077
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6189c1",
+          "text": "w",
+          "bbox": {
+            "x_min": 7.748,
+            "y_min": 4.94,
+            "x_max": 11.656,
+            "y_max": 5.077
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6189c1",
+          "text": "și",
+          "bbox": {
+            "x_min": 7.913,
+            "y_min": 5.617,
+            "x_max": 11.69,
+            "y_max": 5.754
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6189c1",
+          "text": "/",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "lékařská",
+          "bbox": {
+            "x_min": 8.142,
+            "y_min": 1.306,
+            "x_max": 10.803,
+            "y_max": 1.443
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "r.o.,",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 1.975,
+            "x_max": 11.055,
+            "y_max": 2.121
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "8,",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.111,
+            "x_max": 11.09,
+            "y_max": 2.255
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "PO",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.514,
+            "x_max": 11.218,
+            "y_max": 2.656
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "Ak",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 2.786,
+            "x_max": 11.285,
+            "y_max": 2.927
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "a",
+          "bbox": {
+            "x_min": 7.119,
+            "y_min": 3.459,
+            "x_max": 11.436,
+            "y_max": 3.598
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "a",
+          "bbox": {
+            "x_min": 7.194,
+            "y_min": 3.592,
+            "x_max": 11.471,
+            "y_max": 3.735
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "ha",
+          "bbox": {
+            "x_min": 7.194,
+            "y_min": 3.592,
+            "x_max": 11.471,
+            "y_max": 3.735
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "el: orvosi",
+          "bbox": {
+            "x_min": 7.267,
+            "y_min": 3.728,
+            "x_max": 11.49,
+            "y_max": 3.863
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "kell",
+          "bbox": {
+            "x_min": 7.267,
+            "y_min": 3.728,
+            "x_max": 11.49,
+            "y_max": 3.863
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "na",
+          "bbox": {
+            "x_min": 7.46,
+            "y_min": 4.138,
+            "x_max": 11.565,
+            "y_max": 4.276
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "W",
+          "bbox": {
+            "x_min": 7.46,
+            "y_min": 4.138,
+            "x_max": 11.565,
+            "y_max": 4.276
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "W",
+          "bbox": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "usunąć.",
+          "bbox": {
+            "x_min": 7.558,
+            "y_min": 4.405,
+            "x_max": 11.593,
+            "y_max": 4.545
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "się",
+          "bbox": {
+            "x_min": 7.61,
+            "y_min": 4.541,
+            "x_max": 11.612,
+            "y_max": 4.678
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "wypadku:",
+          "bbox": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "99 99.",
+          "bbox": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "sau",
+          "bbox": {
+            "x_min": 7.854,
+            "y_min": 5.344,
+            "x_max": 11.68,
+            "y_max": 5.485
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "A",
+          "bbox": {
+            "x_min": 7.854,
+            "y_min": 5.344,
+            "x_max": 11.68,
+            "y_max": 5.485
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "cazul",
+          "bbox": {
+            "x_min": 7.913,
+            "y_min": 5.617,
+            "x_max": 11.69,
+            "y_max": 5.754
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "nr.",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89c1",
+          "text": "loc.",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "po",
+          "bbox": {
+            "x_min": 7.881,
+            "y_min": 1.436,
+            "x_max": 10.881,
+            "y_max": 1.577
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "OČÍ:",
+          "bbox": {
+            "x_min": 8.033,
+            "y_min": 2.647,
+            "x_max": 11.251,
+            "y_max": 2.788
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "s",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 3.054,
+            "x_max": 11.335,
+            "y_max": 3.196
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "ESETÉN:",
+          "bbox": {
+            "x_min": 7.119,
+            "y_min": 3.459,
+            "x_max": 11.436,
+            "y_max": 3.598
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "múlik",
+          "bbox": {
+            "x_min": 7.267,
+            "y_min": 3.728,
+            "x_max": 11.49,
+            "y_max": 3.863
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "Chronić",
+          "bbox": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "PRZYPADKU",
+          "bbox": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "DO",
+          "bbox": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "je",
+          "bbox": {
+            "x_min": 7.558,
+            "y_min": 4.405,
+            "x_max": 11.593,
+            "y_max": 4.545
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "Informacja",
+          "bbox": {
+            "x_min": 7.707,
+            "y_min": 4.807,
+            "x_max": 11.647,
+            "y_max": 4.946
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "este",
+          "bbox": {
+            "x_min": 7.818,
+            "y_min": 5.209,
+            "x_max": 11.674,
+            "y_max": 5.347
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "țineți",
+          "bbox": {
+            "x_min": 7.818,
+            "y_min": 5.209,
+            "x_max": 11.674,
+            "y_max": 5.347
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "atenție",
+          "bbox": {
+            "x_min": 7.885,
+            "y_min": 5.479,
+            "x_max": 11.681,
+            "y_max": 5.617
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181bd",
+          "text": "11,",
+          "bbox": {
+            "x_min": 7.958,
+            "y_min": 5.887,
+            "x_max": 11.691,
+            "y_max": 6.021
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85c1",
+          "text": "nebo",
+          "bbox": {
+            "x_min": 7.881,
+            "y_min": 1.436,
+            "x_max": 10.881,
+            "y_max": 1.577
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85c1",
+          "text": "potrebná",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 2.384,
+            "x_max": 11.185,
+            "y_max": 2.523
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85c1",
+          "text": "pomoc,",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 2.384,
+            "x_max": 11.185,
+            "y_max": 2.523
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85c1",
+          "text": "nem",
+          "bbox": {
+            "x_min": 7.267,
+            "y_min": 3.728,
+            "x_max": 11.49,
+            "y_max": 3.863
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85c1",
+          "text": "1095",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85c1",
+          "text": "W",
+          "bbox": {
+            "x_min": 7.61,
+            "y_min": 4.541,
+            "x_max": 11.612,
+            "y_max": 4.678
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85c1",
+          "text": "na",
+          "bbox": {
+            "x_min": 7.61,
+            "y_min": 4.541,
+            "x_max": 11.612,
+            "y_max": 4.678
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85c1",
+          "text": "să",
+          "bbox": {
+            "x_min": 7.913,
+            "y_min": 5.617,
+            "x_max": 11.69,
+            "y_max": 5.754
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d85c1",
+          "text": "iritarea",
+          "bbox": {
+            "x_min": 7.932,
+            "y_min": 5.748,
+            "x_max": 11.695,
+            "y_max": 5.885
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#618dc1",
+          "text": "a",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 1.709,
+            "x_max": 10.979,
+            "y_max": 1.847
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#618dc1",
+          "text": ".:",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.111,
+            "x_max": 11.09,
+            "y_max": 2.255
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#618dc1",
+          "text": ".:",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 3.186,
+            "x_max": 11.384,
+            "y_max": 3.33
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517db9",
+          "text": "HENKEL",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 1.975,
+            "x_max": 11.055,
+            "y_max": 2.121
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517db9",
+          "text": "Praha",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 2.111,
+            "x_max": 11.09,
+            "y_max": 2.255
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517db9",
+          "text": "tartsa",
+          "bbox": {
+            "x_min": 7.039,
+            "y_min": 3.325,
+            "x_max": 11.411,
+            "y_max": 3.466
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517db9",
+          "text": "Lechner",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517db9",
+          "text": "SIĘ",
+          "bbox": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517db9",
+          "text": "Henkel",
+          "bbox": {
+            "x_min": 7.664,
+            "y_min": 4.673,
+            "x_max": 11.621,
+            "y_max": 4.806
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517db9",
+          "text": "iritare",
+          "bbox": {
+            "x_min": 7.818,
+            "y_min": 5.209,
+            "x_max": 11.674,
+            "y_max": 5.347
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517db9",
+          "text": "Clătiți cu",
+          "bbox": {
+            "x_min": 7.885,
+            "y_min": 5.479,
+            "x_max": 11.681,
+            "y_max": 5.617
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517db9",
+          "text": "mai",
+          "bbox": {
+            "x_min": 7.885,
+            "y_min": 5.479,
+            "x_max": 11.681,
+            "y_max": 5.617
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517db9",
+          "text": "dacă",
+          "bbox": {
+            "x_min": 7.913,
+            "y_min": 5.617,
+            "x_max": 11.69,
+            "y_max": 5.754
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517db9",
+          "text": "2",
+          "bbox": {
+            "x_min": 7.958,
+            "y_min": 5.887,
+            "x_max": 11.691,
+            "y_max": 6.021
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2561a9",
+          "text": "SK",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 2.248,
+            "x_max": 11.139,
+            "y_max": 2.388
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#2561a9",
+          "text": "PL",
+          "bbox": {
+            "x_min": 7.398,
+            "y_min": 3.998,
+            "x_max": 11.528,
+            "y_max": 4.141
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#7195c9",
+          "text": "-",
+          "bbox": {
+            "x_min": 8.029,
+            "y_min": 2.248,
+            "x_max": 11.139,
+            "y_max": 2.388
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89bd",
+          "text": "Ak",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 2.384,
+            "x_max": 11.185,
+            "y_max": 2.523
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5d89bd",
+          "text": "kilka",
+          "bbox": {
+            "x_min": 7.558,
+            "y_min": 4.405,
+            "x_max": 11.593,
+            "y_max": 4.545
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6991c5",
+          "text": "k",
+          "bbox": {
+            "x_min": 8.03,
+            "y_min": 2.384,
+            "x_max": 11.185,
+            "y_max": 2.523
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5981bd",
+          "text": "používate",
+          "bbox": {
+            "x_min": 8.033,
+            "y_min": 2.647,
+            "x_max": 11.251,
+            "y_max": 2.788
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5981bd",
+          "text": "333",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 3.186,
+            "x_max": 11.384,
+            "y_max": 3.33
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4979b5",
+          "text": "a",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 2.786,
+            "x_max": 11.285,
+            "y_max": 2.927
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "odstráňte",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 2.786,
+            "x_max": 11.285,
+            "y_max": 2.927
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "Adott",
+          "bbox": {
+            "x_min": 7.194,
+            "y_min": 3.592,
+            "x_max": 11.471,
+            "y_max": 3.735
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "kérni.",
+          "bbox": {
+            "x_min": 7.267,
+            "y_min": 3.728,
+            "x_max": 11.49,
+            "y_max": 3.863
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "www.henkel.hu",
+          "bbox": {
+            "x_min": 7.398,
+            "y_min": 3.998,
+            "x_max": 11.528,
+            "y_max": 4.141
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "można",
+          "bbox": {
+            "x_min": 7.558,
+            "y_min": 4.405,
+            "x_max": 11.593,
+            "y_max": 4.545
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "medycznego:",
+          "bbox": {
+            "x_min": 7.707,
+            "y_min": 4.807,
+            "x_max": 11.647,
+            "y_max": 4.946
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "Informacje",
+          "bbox": {
+            "x_min": 7.748,
+            "y_min": 4.94,
+            "x_max": 11.656,
+            "y_max": 5.077
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "postępowania",
+          "bbox": {
+            "x_min": 7.748,
+            "y_min": 4.94,
+            "x_max": 11.656,
+            "y_max": 5.077
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "a",
+          "bbox": {
+            "x_min": 7.818,
+            "y_min": 5.209,
+            "x_max": 11.674,
+            "y_max": 5.347
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "ochilor",
+          "bbox": {
+            "x_min": 7.932,
+            "y_min": 5.748,
+            "x_max": 11.695,
+            "y_max": 5.885
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "etaj",
+          "bbox": {
+            "x_min": 7.958,
+            "y_min": 5.887,
+            "x_max": 11.691,
+            "y_max": 6.021
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "S.R.L.,",
+          "bbox": {
+            "x_min": 7.977,
+            "y_min": 6.018,
+            "x_max": 11.691,
+            "y_max": 6.155
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5585bd",
+          "text": "Uzinelor,",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4979b9",
+          "text": "HENKEL",
+          "bbox": {
+            "x_min": 8.035,
+            "y_min": 3.054,
+            "x_max": 11.335,
+            "y_max": 3.196
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4979b9",
+          "text": "Działa",
+          "bbox": {
+            "x_min": 7.46,
+            "y_min": 4.138,
+            "x_max": 11.565,
+            "y_max": 4.276
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4979b9",
+          "text": "-",
+          "bbox": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4979b9",
+          "text": "nr.",
+          "bbox": {
+            "x_min": 7.958,
+            "y_min": 5.887,
+            "x_max": 11.691,
+            "y_max": 6.021
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4979b9",
+          "text": "Str.",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4979b9",
+          "text": "tel.",
+          "bbox": {
+            "x_min": 7.992,
+            "y_min": 6.156,
+            "x_max": 11.685,
+            "y_max": 6.294
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4575b5",
+          "text": "111,",
+          "bbox": {
+            "x_min": 8.031,
+            "y_min": 3.186,
+            "x_max": 11.384,
+            "y_max": 3.33
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6d95c5",
+          "text": "-",
+          "bbox": {
+            "x_min": 7.039,
+            "y_min": 3.325,
+            "x_max": 11.411,
+            "y_max": 3.466
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#6d91c5",
+          "text": "1",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181b9",
+          "text": "E-mail:",
+          "bbox": {
+            "x_min": 7.329,
+            "y_min": 3.862,
+            "x_max": 11.517,
+            "y_max": 4.007
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181b9",
+          "text": "nu",
+          "bbox": {
+            "x_min": 7.854,
+            "y_min": 5.344,
+            "x_max": 11.68,
+            "y_max": 5.485
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#5181b9",
+          "text": "face",
+          "bbox": {
+            "x_min": 7.913,
+            "y_min": 5.617,
+            "x_max": 11.69,
+            "y_max": 5.754
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4171b5",
+          "text": "i",
+          "bbox": {
+            "x_min": 7.558,
+            "y_min": 4.405,
+            "x_max": 11.593,
+            "y_max": 4.545
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#4175b5",
+          "text": "la",
+          "bbox": {
+            "x_min": 7.818,
+            "y_min": 5.209,
+            "x_max": 11.674,
+            "y_max": 5.347
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517dbd",
+          "text": "tel.",
+          "bbox": {
+            "x_min": 7.958,
+            "y_min": 5.887,
+            "x_max": 11.691,
+            "y_max": 6.021
+          }
+        },
+        {
+          "type": "text_color",
+          "expected": "black",
+          "actual": "#517dbd",
+          "text": "Str.",
+          "bbox": {
+            "x_min": 7.977,
+            "y_min": 6.018,
+            "x_max": 11.691,
+            "y_max": 6.155
+          }
+        }
+      ]
+    },
+    "line_spacing_120pct": {
+      "passed": false,
+      "violation_count": 14,
+      "violations": [
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "Způsobuje vážné podráždění očí. Je-li nutná lékařská pomoc,",
+          "line_below": "mějte po ruce obal nebo štítek výrobku. Uchovávejte mimo dosah dětí.",
+          "baseline_ratio": 1.18,
+          "spacing_ratio": 0.969,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.1312,
+          "cap_height_raw": 0.1112,
+          "gap_raw": 0.1322,
+          "avg_line_height_raw": 0.1365,
+          "bbox_above": {
+            "x_min": 8.142,
+            "y_min": 1.306,
+            "x_max": 10.803,
+            "y_max": 1.443
+          },
+          "bbox_below": {
+            "x_min": 7.881,
+            "y_min": 1.436,
+            "x_max": 10.881,
+            "y_max": 1.577
+          },
+          "baseline_gap_mm": 3.33,
+          "cap_height_mm": 2.83,
+          "cap_height_pt": 8.0,
+          "gap_mm": 3.36,
+          "avg_line_height_mm": 3.47,
+          "avg_line_height_pt": 9.8
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "PŘI ZASAŽENÍ OČÍ: Několik minut opatrně vyplachujte vodou. Vyjměte kontaktní",
+          "line_below": "čočky, jsou-li nasazeny a pokud je lze vyjmout snadno. Pokračujte ve",
+          "baseline_ratio": 1.193,
+          "spacing_ratio": 0.974,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.1327,
+          "cap_height_raw": 0.1112,
+          "gap_raw": 0.1347,
+          "avg_line_height_raw": 0.1383,
+          "bbox_above": {
+            "x_min": 7.661,
+            "y_min": 1.574,
+            "x_max": 10.937,
+            "y_max": 1.715
+          },
+          "bbox_below": {
+            "x_min": 8.029,
+            "y_min": 1.709,
+            "x_max": 10.979,
+            "y_max": 1.847
+          },
+          "baseline_gap_mm": 3.37,
+          "cap_height_mm": 2.83,
+          "cap_height_pt": 8.0,
+          "gap_mm": 3.42,
+          "avg_line_height_mm": 3.51,
+          "avg_line_height_pt": 10.0
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "vážne podráždenie očí. Ak je potrebná lekárska pomoc, majte k dispozícii",
+          "line_below": "obal alebo etiketu výrobku. Uchovávajte mimo dosahu detí. PO ZASIAHNUTÍ",
+          "baseline_ratio": 1.172,
+          "spacing_ratio": 0.958,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.1313,
+          "cap_height_raw": 0.112,
+          "gap_raw": 0.1316,
+          "avg_line_height_raw": 0.1374,
+          "bbox_above": {
+            "x_min": 8.03,
+            "y_min": 2.384,
+            "x_max": 11.185,
+            "y_max": 2.523
+          },
+          "bbox_below": {
+            "x_min": 8.035,
+            "y_min": 2.514,
+            "x_max": 11.218,
+            "y_max": 2.656
+          },
+          "baseline_gap_mm": 3.33,
+          "cap_height_mm": 2.85,
+          "cap_height_pt": 8.1,
+          "gap_mm": 3.34,
+          "avg_line_height_mm": 3.49,
+          "avg_line_height_pt": 9.9
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "obal alebo etiketu výrobku. Uchovávajte mimo dosahu detí. PO ZASIAHNUTÍ",
+          "line_below": "OČÍ: Niekoľko minút ich opatrne vyplachujte vodou. Ak používate kontaktné",
+          "baseline_ratio": 1.188,
+          "spacing_ratio": 0.942,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.1331,
+          "cap_height_raw": 0.112,
+          "gap_raw": 0.1307,
+          "avg_line_height_raw": 0.1387,
+          "bbox_above": {
+            "x_min": 8.035,
+            "y_min": 2.514,
+            "x_max": 11.218,
+            "y_max": 2.656
+          },
+          "bbox_below": {
+            "x_min": 8.033,
+            "y_min": 2.647,
+            "x_max": 11.251,
+            "y_max": 2.788
+          },
+          "baseline_gap_mm": 3.38,
+          "cap_height_mm": 2.85,
+          "cap_height_pt": 8.1,
+          "gap_mm": 3.32,
+          "avg_line_height_mm": 3.52,
+          "avg_line_height_pt": 10.0
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "šošovky a je to možné, odstráňte ich. Pokračujte vo vyplachovaní. Ak",
+          "line_below": "podráždenie očí pretrváva: vyhľadajte lekársku pomoc/starostlivosť. Distribútor:",
+          "baseline_ratio": 1.191,
+          "spacing_ratio": 0.929,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.1334,
+          "cap_height_raw": 0.112,
+          "gap_raw": 0.1313,
+          "avg_line_height_raw": 0.1413,
+          "bbox_above": {
+            "x_min": 8.031,
+            "y_min": 2.786,
+            "x_max": 11.285,
+            "y_max": 2.927
+          },
+          "bbox_below": {
+            "x_min": 8.033,
+            "y_min": 2.917,
+            "x_max": 11.318,
+            "y_max": 3.061
+          },
+          "baseline_gap_mm": 3.39,
+          "cap_height_mm": 2.85,
+          "cap_height_pt": 8.1,
+          "gap_mm": 3.34,
+          "avg_line_height_mm": 3.59,
+          "avg_line_height_pt": 10.2
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "HENKEL SLOVENSKO, spol. s r.o., Mlynské Nivy 55, 821 09 Bratislava,",
+          "line_below": "tel .: (+421) 2 333 19 111, e-mail: henkel.slovensko@henkel.com, www.henkel.sk",
+          "baseline_ratio": 1.192,
+          "spacing_ratio": 0.946,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.1336,
+          "cap_height_raw": 0.112,
+          "gap_raw": 0.1311,
+          "avg_line_height_raw": 0.1387,
+          "bbox_above": {
+            "x_min": 8.035,
+            "y_min": 3.054,
+            "x_max": 11.335,
+            "y_max": 3.196
+          },
+          "bbox_below": {
+            "x_min": 8.031,
+            "y_min": 3.186,
+            "x_max": 11.384,
+            "y_max": 3.33
+          },
+          "baseline_gap_mm": 3.39,
+          "cap_height_mm": 2.85,
+          "cap_height_pt": 8.1,
+          "gap_mm": 3.33,
+          "avg_line_height_mm": 3.52,
+          "avg_line_height_pt": 10.0
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "Działa drażniąco na oczy. W razie konieczności zasięgnięcia porady lekarza należ",
+          "line_below": "lub etykietę. Chronić przed dziećmi. W PRZYPADKU DOSTANIA SIĘ DO OCZU: Ostrożnie",
+          "baseline_ratio": 1.176,
+          "spacing_ratio": 0.936,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.1284,
+          "cap_height_raw": 0.1092,
+          "gap_raw": 0.1284,
+          "avg_line_height_raw": 0.1372,
+          "bbox_above": {
+            "x_min": 7.46,
+            "y_min": 4.138,
+            "x_max": 11.565,
+            "y_max": 4.276
+          },
+          "bbox_below": {
+            "x_min": 7.505,
+            "y_min": 4.266,
+            "x_max": 11.58,
+            "y_max": 4.404
+          },
+          "baseline_gap_mm": 3.26,
+          "cap_height_mm": 2.77,
+          "cap_height_pt": 7.9,
+          "gap_mm": 3.26,
+          "avg_line_height_mm": 3.48,
+          "avg_line_height_pt": 9.9
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "W przypadku utrzymywania się działania drażniącego na oczy: Zasięgnąć porady/zgł",
+          "line_below": "opiekę lekarza. Dystrybutor: Henkel Polska Sp. z o.o., ul. Domaniewska 41, 02-67",
+          "baseline_ratio": 1.175,
+          "spacing_ratio": 0.991,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.1283,
+          "cap_height_raw": 0.1092,
+          "gap_raw": 0.1326,
+          "avg_line_height_raw": 0.1338,
+          "bbox_above": {
+            "x_min": 7.61,
+            "y_min": 4.541,
+            "x_max": 11.612,
+            "y_max": 4.678
+          },
+          "bbox_below": {
+            "x_min": 7.664,
+            "y_min": 4.673,
+            "x_max": 11.621,
+            "y_max": 4.806
+          },
+          "baseline_gap_mm": 3.26,
+          "cap_height_mm": 2.77,
+          "cap_height_pt": 7.9,
+          "gap_mm": 3.37,
+          "avg_line_height_mm": 3.4,
+          "avg_line_height_pt": 9.6
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "Informacja dla użytkowników i personelu medycznego: tel. 22 5656 000, e-mail:",
+          "line_below": "CENTER",
+          "baseline_ratio": 1.123,
+          "spacing_ratio": 0.807,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.1209,
+          "cap_height_raw": 0.1076,
+          "gap_raw": 0.1127,
+          "avg_line_height_raw": 0.1397,
+          "bbox_above": {
+            "x_min": 7.707,
+            "y_min": 4.807,
+            "x_max": 11.647,
+            "y_max": 4.946
+          },
+          "bbox_below": {
+            "x_min": 5.451,
+            "y_min": 4.921,
+            "x_max": 6.351,
+            "y_max": 5.068
+          },
+          "baseline_gap_mm": 3.07,
+          "cap_height_mm": 2.73,
+          "cap_height_pt": 7.7,
+          "gap_mm": 2.86,
+          "avg_line_height_mm": 3.55,
+          "avg_line_height_pt": 10.1
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "CENTER",
+          "line_below": "consumerservice.pl@henkel.com / www.henkel.pl. Informacje dot. postępowania w ra",
+          "baseline_ratio": 0.103,
+          "spacing_ratio": 0.144,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.011,
+          "cap_height_raw": 0.1076,
+          "gap_raw": 0.02,
+          "avg_line_height_raw": 0.1392,
+          "bbox_above": {
+            "x_min": 5.451,
+            "y_min": 4.921,
+            "x_max": 6.351,
+            "y_max": 5.068
+          },
+          "bbox_below": {
+            "x_min": 7.748,
+            "y_min": 4.94,
+            "x_max": 11.656,
+            "y_max": 5.077
+          },
+          "baseline_gap_mm": 0.28,
+          "cap_height_mm": 2.73,
+          "cap_height_pt": 7.7,
+          "gap_mm": 0.51,
+          "avg_line_height_mm": 3.54,
+          "avg_line_height_pt": 10.0
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "wypadku: tel. 12 411 99 99. RO/MD - Detergent pentru spălarea manuală a vaselor.",
+          "line_below": "Provoacă o iritare gravă a ochilor. Dacă este necesară consultarea medicului, ți",
+          "baseline_ratio": 1.195,
+          "spacing_ratio": 0.987,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.1286,
+          "cap_height_raw": 0.1076,
+          "gap_raw": 0.1324,
+          "avg_line_height_raw": 0.1341,
+          "bbox_above": {
+            "x_min": 7.786,
+            "y_min": 5.078,
+            "x_max": 11.657,
+            "y_max": 5.217
+          },
+          "bbox_below": {
+            "x_min": 7.818,
+            "y_min": 5.209,
+            "x_max": 11.674,
+            "y_max": 5.347
+          },
+          "baseline_gap_mm": 3.27,
+          "cap_height_mm": 2.73,
+          "cap_height_pt": 7.7,
+          "gap_mm": 3.36,
+          "avg_line_height_mm": 3.41,
+          "avg_line_height_pt": 9.7
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "Cyan",
+          "line_below": "30699949",
+          "baseline_ratio": 0.148,
+          "spacing_ratio": 0.088,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.0089,
+          "cap_height_raw": 0.0597,
+          "gap_raw": 0.0067,
+          "avg_line_height_raw": 0.076,
+          "bbox_above": {
+            "x_min": 5.636,
+            "y_min": 5.721,
+            "x_max": 5.786,
+            "y_max": 5.797
+          },
+          "bbox_below": {
+            "x_min": 6.308,
+            "y_min": 5.728,
+            "x_max": 6.624,
+            "y_max": 5.806
+          },
+          "baseline_gap_mm": 0.22,
+          "cap_height_mm": 1.52,
+          "cap_height_pt": 4.3,
+          "gap_mm": 0.17,
+          "avg_line_height_mm": 1.93,
+          "avg_line_height_pt": 5.5
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "Magenta",
+          "line_below": "3120472",
+          "baseline_ratio": 0.765,
+          "spacing_ratio": 0.652,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.0506,
+          "cap_height_raw": 0.0661,
+          "gap_raw": 0.053,
+          "avg_line_height_raw": 0.0812,
+          "bbox_above": {
+            "x_min": 5.63,
+            "y_min": 5.909,
+            "x_max": 5.907,
+            "y_max": 5.992
+          },
+          "bbox_below": {
+            "x_min": 6.308,
+            "y_min": 5.962,
+            "x_max": 6.57,
+            "y_max": 6.042
+          },
+          "baseline_gap_mm": 1.28,
+          "cap_height_mm": 1.68,
+          "cap_height_pt": 4.8,
+          "gap_mm": 1.34,
+          "avg_line_height_mm": 2.06,
+          "avg_line_height_pt": 5.8
+        },
+        {
+          "type": "tight_leading",
+          "page": 1,
+          "line_above": "EAN-CODE",
+          "line_below": "Yellow",
+          "baseline_ratio": 0.25,
+          "spacing_ratio": 0.062,
+          "required_ratio": 1.2,
+          "baseline_gap_raw": 0.0157,
+          "cap_height_raw": 0.0628,
+          "gap_raw": 0.0044,
+          "avg_line_height_raw": 0.0714,
+          "bbox_above": {
+            "x_min": 6.195,
+            "y_min": 6.101,
+            "x_max": 6.45,
+            "y_max": 6.166
+          },
+          "bbox_below": {
+            "x_min": 5.631,
+            "y_min": 6.106,
+            "x_max": 5.841,
+            "y_max": 6.184
+          },
+          "baseline_gap_mm": 0.4,
+          "cap_height_mm": 1.59,
+          "cap_height_pt": 4.5,
+          "gap_mm": 0.11,
+          "avg_line_height_mm": 1.81,
+          "avg_line_height_pt": 5.1
+        }
+      ]
+    },
+    "single_font_family": {
+      "passed": false,
+      "top_font": "Tahoma",
+      "top_font_pct": 72.8,
+      "threshold_pct": 75.0,
+      "fonts_found": [
+        "Arial",
+        "Georgia",
+        "Segoe UI",
+        "Tahoma",
+        "Times New Roman"
+      ],
+      "font_breakdown": [
+        {
+          "category": "sans-serif",
+          "weighted_pct": 96.5,
+          "raw_chars": 2657,
+          "top_primary_font": "Tahoma",
+          "all_primary_fonts": [
+            "Segoe UI",
+            "Tahoma",
+            "Arial"
+          ],
+          "font_details": [
+            {
+              "font": "Tahoma",
+              "weighted_pct": 72.8
+            },
+            {
+              "font": "Segoe UI",
+              "weighted_pct": 22.8
+            },
+            {
+              "font": "Arial",
+              "weighted_pct": 0.9
+            }
+          ],
+          "examples": [
+            {
+              "text": "Uchovávejte",
+              "font": "Tahoma",
+              "bbox": {
+                "x_min": 7.881,
+                "y_min": 1.436,
+                "x_max": 10.881,
+                "y_max": 1.577
+              },
+              "line": "mějte po ruce obal nebo štítek výrobku. Uchovávejte mimo dosah dětí.",
+              "confidence": 0.9,
+              "chars": 11
+            },
+            {
+              "text": "cz.info@henkel.com,",
+              "font": "Tahoma",
+              "bbox": {
+                "x_min": 8.035,
+                "y_min": 2.111,
+                "x_max": 11.09,
+                "y_max": 2.255
+              },
+              "line": "180 00 Praha 8, tel .: +420 220 101 100, e-mail: cz.info@henkel.com,",
+              "confidence": 0.9,
+              "chars": 19
+            },
+            {
+              "text": "Ak",
+              "font": "Tahoma",
+              "bbox": {
+                "x_min": 8.03,
+                "y_min": 2.384,
+                "x_max": 11.185,
+                "y_max": 2.523
+              },
+              "line": "vážne podráždenie očí. Ak je potrebná lekárska pomoc, majte k dispozícii",
+              "confidence": 0.9,
+              "chars": 2
+            },
+            {
+              "text": "Forgalmazza:",
+              "font": "Segoe UI",
+              "bbox": {
+                "x_min": 7.267,
+                "y_min": 3.728,
+                "x_max": 11.49,
+                "y_max": 3.863
+              },
+              "line": "öblítés folytatása. Ha a szemirritáció nem múlik el: orvosi ellátást kell kérni. Forgalmazza: Henkel",
+              "confidence": 0.9,
+              "chars": 12
+            },
+            {
+              "text": "USED",
+              "font": "Segoe UI",
+              "bbox": {
+                "x_min": 5.459,
+                "y_min": 5.517,
+                "x_max": 5.937,
+                "y_max": 5.595
+              },
+              "line": "USED COLOURS",
+              "confidence": 0.99,
+              "chars": 4
+            },
+            {
+              "text": "štítek",
+              "font": "Segoe UI",
+              "bbox": {
+                "x_min": 7.881,
+                "y_min": 1.436,
+                "x_max": 10.881,
+                "y_max": 1.577
+              },
+              "line": "mějte po ruce obal nebo štítek výrobku. Uchovávejte mimo dosah dětí.",
+              "confidence": 0.99,
+              "chars": 6
+            },
+            {
+              "text": "DESIGN CENTER",
+              "font": "Arial",
+              "bbox": {
+                "x_min": 5.445,
+                "y_min": 4.679,
+                "x_max": 6.762,
+                "y_max": 4.885
+              },
+              "line": "DESIGN",
+              "confidence": 0.99,
+              "chars": 13
+            },
+            {
+              "text": "mytí",
+              "font": "Arial",
+              "bbox": {
+                "x_min": 8.456,
+                "y_min": 1.172,
+                "x_max": 10.695,
+                "y_max": 1.303
+              },
+              "line": "CZ - Přípravek na ruční mytí nádobí. Varování.",
+              "confidence": 0.99,
+              "chars": 4
+            },
+            {
+              "text": "vo",
+              "font": "Arial",
+              "bbox": {
+                "x_min": 8.031,
+                "y_min": 2.786,
+                "x_max": 11.285,
+                "y_max": 2.927
+              },
+              "line": "šošovky a je to možné, odstráňte ich. Pokračujte vo vyplachovaní. Ak",
+              "confidence": 0.99,
+              "chars": 2
+            }
+          ]
+        },
+        {
+          "category": "serif",
+          "weighted_pct": 3.5,
+          "raw_chars": 103,
+          "top_primary_font": "Times New Roman",
+          "all_primary_fonts": [
+            "Times New Roman",
+            "Georgia"
+          ],
+          "font_details": [
+            {
+              "font": "Times New Roman",
+              "weighted_pct": 2.1
+            },
+            {
+              "font": "Georgia",
+              "weighted_pct": 1.4
+            }
+          ],
+          "examples": [
+            {
+              "text": "produsului.",
+              "font": "Times New Roman",
+              "bbox": {
+                "x_min": 7.854,
+                "y_min": 5.344,
+                "x_max": 11.68,
+                "y_max": 5.485
+              },
+              "line": "recipientul sau eticheta produsului. A nu se lăsa la îndemâna copiilor. ÎN CAZ DE CONTACT CU",
+              "confidence": 0.9,
+              "chars": 11
+            },
+            {
+              "text": "dětí.",
+              "font": "Times New Roman",
+              "bbox": {
+                "x_min": 7.881,
+                "y_min": 1.436,
+                "x_max": 10.881,
+                "y_max": 1.577
+              },
+              "line": "mějte po ruce obal nebo štítek výrobku. Uchovávejte mimo dosah dětí.",
+              "confidence": 0.5,
+              "chars": 5
+            },
+            {
+              "text": "pokud",
+              "font": "Times New Roman",
+              "bbox": {
+                "x_min": 8.029,
+                "y_min": 1.709,
+                "x_max": 10.979,
+                "y_max": 1.847
+              },
+              "line": "čočky, jsou-li nasazeny a pokud je lze vyjmout snadno. Pokračujte ve",
+              "confidence": 0.8,
+              "chars": 5
+            },
+            {
+              "text": "lze",
+              "font": "Georgia",
+              "bbox": {
+                "x_min": 8.029,
+                "y_min": 1.709,
+                "x_max": 10.979,
+                "y_max": 1.847
+              },
+              "line": "čočky, jsou-li nasazeny a pokud je lze vyjmout snadno. Pokračujte ve",
+              "confidence": 0.99,
+              "chars": 3
+            },
+            {
+              "text": "očí:",
+              "font": "Georgia",
+              "bbox": {
+                "x_min": 8.031,
+                "y_min": 1.841,
+                "x_max": 11.016,
+                "y_max": 1.986
+              },
+              "line": "vyplachování. Přetrvává-li podráždění očí: Vyhledejte lékařskou",
+              "confidence": 0.99,
+              "chars": 4
+            },
+            {
+              "text": "r.o.,",
+              "font": "Georgia",
+              "bbox": {
+                "x_min": 8.03,
+                "y_min": 1.975,
+                "x_max": 11.055,
+                "y_max": 2.121
+              },
+              "line": "pomoc/ošetření. Distributor: HENKEL ČR, spol. s r.o., Boudníkova 2514/5,",
+              "confidence": 0.99,
+              "chars": 5
+            }
+          ]
+        }
+      ]
+    },
+    "no_serif_fonts": {
+      "passed": false,
+      "serif_total_pct": 3.5,
+      "threshold_pct": 1.0,
+      "violation_count": 1,
+      "violations": [
+        {
+          "category": "serif",
+          "weighted_pct": 3.5,
+          "raw_chars": 103,
+          "top_primary_font": "Times New Roman",
+          "all_primary_fonts": [
+            "Times New Roman",
+            "Georgia"
+          ],
+          "font_details": [
+            {
+              "font": "Times New Roman",
+              "weighted_pct": 2.1
+            },
+            {
+              "font": "Georgia",
+              "weighted_pct": 1.4
+            }
+          ],
+          "examples": [
+            {
+              "text": "produsului.",
+              "font": "Times New Roman",
+              "bbox": {
+                "x_min": 7.854,
+                "y_min": 5.344,
+                "x_max": 11.68,
+                "y_max": 5.485
+              },
+              "line": "recipientul sau eticheta produsului. A nu se lăsa la îndemâna copiilor. ÎN CAZ DE CONTACT CU",
+              "confidence": 0.9,
+              "chars": 11
+            },
+            {
+              "text": "dětí.",
+              "font": "Times New Roman",
+              "bbox": {
+                "x_min": 7.881,
+                "y_min": 1.436,
+                "x_max": 10.881,
+                "y_max": 1.577
+              },
+              "line": "mějte po ruce obal nebo štítek výrobku. Uchovávejte mimo dosah dětí.",
+              "confidence": 0.5,
+              "chars": 5
+            },
+            {
+              "text": "pokud",
+              "font": "Times New Roman",
+              "bbox": {
+                "x_min": 8.029,
+                "y_min": 1.709,
+                "x_max": 10.979,
+                "y_max": 1.847
+              },
+              "line": "čočky, jsou-li nasazeny a pokud je lze vyjmout snadno. Pokračujte ve",
+              "confidence": 0.8,
+              "chars": 5
+            },
+            {
+              "text": "lze",
+              "font": "Georgia",
+              "bbox": {
+                "x_min": 8.029,
+                "y_min": 1.709,
+                "x_max": 10.979,
+                "y_max": 1.847
+              },
+              "line": "čočky, jsou-li nasazeny a pokud je lze vyjmout snadno. Pokračujte ve",
+              "confidence": 0.99,
+              "chars": 3
+            },
+            {
+              "text": "očí:",
+              "font": "Georgia",
+              "bbox": {
+                "x_min": 8.031,
+                "y_min": 1.841,
+                "x_max": 11.016,
+                "y_max": 1.986
+              },
+              "line": "vyplachování. Přetrvává-li podráždění očí: Vyhledejte lékařskou",
+              "confidence": 0.99,
+              "chars": 4
+            },
+            {
+              "text": "r.o.,",
+              "font": "Georgia",
+              "bbox": {
+                "x_min": 8.03,
+                "y_min": 1.975,
+                "x_max": 11.055,
+                "y_max": 2.121
+              },
+              "line": "pomoc/ošetření. Distributor: HENKEL ČR, spol. s r.o., Boudníkova 2514/5,",
+              "confidence": 0.99,
+              "chars": 5
+            }
+          ]
+        }
+      ]
+    },
+    "clp_label_area": {
+      "passed": true,
+      "capacity_l": 4.0,
+      "capacity_source": "auto-detected from \"4L\"",
+      "capacity_assumed": false,
+      "warning": false,
+      "hard_requirement": true,
+      "width_mm": 158.8,
+      "height_mm": 130.1,
+      "area_mm2": 20654.7,
+      "required_width_mm": 74,
+      "required_height_mm": 105,
+      "required_area_mm2": 7770.0,
+      "bracket_label": "> 3 – 50 L"
+    }
+  },
+  "all_passed": false
+}
